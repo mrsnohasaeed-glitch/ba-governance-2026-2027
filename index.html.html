@@ -1,0 +1,3308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="charter">
+  <title>المنظومة التفاعلية لحوكمة الأداء المعايرة (2026–2027) — Brilliance Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Charter Style Tokens */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Fonts (Arabic-first for RTL legibility + Charter voice) */
+      --font-headline: 'IBM Plex Sans Arabic', 'Amiri', 'Libre Caslon Text', serif;
+      --font-body: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+      --font-label: 'IBM Plex Sans Arabic', 'IBM Plex Mono', 'Inter', monospace;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --navy-rule: 1px solid var(--primary);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* 3. Shared Foundation & Semantic Tokens */
+      --positive: #2d5a4a;
+      --positive-bg: #e6efe9;
+      --warning: #8a6a35;
+      --warning-bg: #f4ebd8;
+      --error-bg: #f7e4e4;
+      --info-bg: #e7ecf4;
+      --focus: #14213d;
+      --surface-tint: color-mix(in srgb, var(--surface-container) 55%, var(--surface-container-low));
+      --lede-on-primary: color-mix(in srgb, var(--on-primary) 82%, var(--primary));
+      --brass-on-navy: color-mix(in srgb, var(--outline) 78%, var(--on-primary));
+      --navy-border-subtle: color-mix(in srgb, var(--on-primary) 22%, var(--primary));
+      --navy-surface-elevated: color-mix(in srgb, var(--on-primary) 9%, var(--primary));
+
+      /* Type Scale (Dashboard / Tool) */
+      --display-size: clamp(1.625rem, 1.3rem + 1.25vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.78rem;
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      letter-spacing: 0;
+      color: inherit;
+    }
+    h1, h2, h3, h4, p, ul, ol { margin: 0; }
+    ul, ol { padding-inline-start: var(--space-lg); }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .on-navy :focus-visible {
+      outline-color: var(--on-primary);
+    }
+
+    /* Title Band (Charter Treatment #1) */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-bottom: 3px solid var(--outline);
+      padding: var(--space-xl) var(--space-lg) var(--space-lg);
+    }
+    .title-band-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .institution-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--navy-border-subtle);
+    }
+    .institution-names {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+    }
+    .institution-badge {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--brass-on-navy);
+      letter-spacing: 0.03em;
+    }
+    .institution-divider {
+      color: var(--navy-border-subtle);
+    }
+    .pilot-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--brass-on-navy);
+      background: var(--navy-surface-elevated);
+      color: var(--on-primary);
+      font-size: var(--label-size);
+      font-weight: 500;
+      border-radius: var(--rounded);
+    }
+    .title-main h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--on-primary);
+      margin-bottom: var(--space-xs);
+    }
+    .title-main .lede {
+      color: var(--lede-on-primary);
+      max-width: 75ch;
+      font-size: var(--body-size);
+    }
+
+    /* Controls & Section Switcher Bar */
+    .workspace-toolbar {
+      background: var(--surface-container-low);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .workspace-toolbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .toolbar-top-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .input-control, .select-control, .textarea-control {
+      width: 100%;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .select-control {
+      padding-inline-end: var(--space-xl);
+    }
+    .textarea-control {
+      min-height: 76px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .input-control:focus, .select-control:focus, .textarea-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-container);
+    }
+    .role-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    /* Navigation Tabs / Section Switcher */
+    .section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding-top: var(--space-xs);
+      border-top: var(--hairline);
+    }
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: var(--label-size);
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-tab:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .nav-tab[aria-pressed="true"], .nav-tab.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: inset 0 -2px 0 var(--outline);
+    }
+
+    /* Main Container */
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1280px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* KPI Strip (Charter Brass Top Rule) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-inline: var(--hairline);
+      border-bottom: var(--hairline);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .figure-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.25rem + 0.8vw, 2rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+    .figure-delta {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+    .figure-delta.is-positive { color: var(--secondary); }
+    .figure-delta.is-error { color: var(--error); }
+
+    /* Section Headings (Charter Treatment #5) */
+    .module-section {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .module-section.is-hidden {
+      display: none;
+    }
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .section-head-titles {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .section-kicker {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--on-surface);
+    }
+    .section-sub {
+      color: var(--on-surface-variant);
+      max-width: 72ch;
+      font-size: var(--body-size);
+    }
+
+    /* Buttons & Stamps */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-surface);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--primary-container);
+    }
+    .btn-ghost {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-container-high);
+    }
+    .btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .stamp-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 2px var(--space-sm);
+      border: 1px solid var(--outline);
+      background: transparent;
+      color: var(--tertiary);
+      font-size: var(--label-size);
+      font-weight: 600;
+      border-radius: var(--rounded);
+      white-space: nowrap;
+    }
+    .stamp-tag.is-navy {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-container);
+    }
+    .stamp-tag.is-positive {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      background: var(--positive-bg);
+    }
+    .stamp-tag.is-error {
+      border-color: var(--error);
+      color: var(--error);
+      background: var(--error-bg);
+    }
+    .stamp-tag.is-warning {
+      border-color: var(--warning);
+      color: var(--warning);
+      background: var(--warning-bg);
+    }
+
+    /* Asymmetric Split Layouts */
+    .split-grid-wide {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-grid-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Charter Panels */
+    .panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .panel-soft {
+      background: var(--surface-tint);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .panel-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Equation Breakdown */
+    .equation-box {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-inline-start: 4px solid var(--primary);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .equation-display {
+      font-family: var(--font-mono);
+      font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem);
+      font-weight: 600;
+      color: var(--primary);
+      direction: ltr;
+      text-align: center;
+      padding: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+    }
+    .equation-parts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .eq-part {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: 2px;
+    }
+    .eq-part.is-signal {
+      border-top: 3px solid var(--secondary);
+      background: var(--positive-bg);
+    }
+    .eq-symbol {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    /* Callout Banners */
+    .callout {
+      padding: var(--space-md);
+      border: var(--hairline);
+      border-inline-start: 4px solid var(--outline);
+      background: var(--surface-container-low);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .callout.is-warning {
+      border-inline-start-color: var(--warning);
+      background: var(--warning-bg);
+    }
+    .callout.is-error {
+      border-inline-start-color: var(--error);
+      background: var(--error-bg);
+    }
+    .callout.is-positive {
+      border-inline-start-color: var(--secondary);
+      background: var(--positive-bg);
+    }
+    .callout.is-navy {
+      border-inline-start-color: var(--primary);
+      background: var(--primary-container);
+    }
+
+    /* Interactive Decision Wizard (Exclusion Codes) */
+    .wizard-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .wizard-btn {
+      text-align: start;
+      justify-content: flex-start;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 48px;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .wizard-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .wizard-btn[aria-pressed="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+    .code-comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--body-size);
+    }
+    .code-comparison-table th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-align: start;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--brass-rule);
+    }
+    .code-comparison-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    .tabular-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    /* Chart Container */
+    .chart-wrap {
+      position: relative;
+      min-height: 250px;
+      width: 100%;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      padding: var(--space-md);
+    }
+
+    /* Calculator Grid */
+    .calc-inputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .bar-meter-track {
+      height: 12px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      width: 100%;
+    }
+    .bar-meter-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .bar-meter-fill.is-error { background: var(--error); }
+    .bar-meter-fill.is-warning { background: var(--warning); }
+
+    /* Field Scenarios */
+    .scenario-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 2px solid var(--primary);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .scenario-card.is-reschedule {
+      border-top-color: var(--error);
+    }
+    .scenario-card.is-isolated {
+      border-top-color: var(--secondary);
+    }
+
+    /* 16-Item Rubric Form */
+    .form-sticky-summary {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .summary-metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .domain-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .item-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 2px solid var(--outline);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .item-card.is-rated-4 { border-top-color: var(--secondary); }
+    .item-card.is-rated-3 { border-top-color: var(--primary); }
+    .item-card.is-rated-2 { border-top-color: var(--warning); }
+    .item-card.is-rated-1 { border-top-color: var(--error); }
+    .item-card.is-excluded { border-top-color: var(--data-context); background: var(--surface-tint); }
+    .item-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .item-title-block {
+      display: grid;
+      gap: 2px;
+    }
+    .item-domain-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+    .item-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .rating-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .rate-btn {
+      min-width: 48px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: var(--label-size);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .rate-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-container);
+    }
+    .rate-btn.is-selected-4 { background: var(--secondary); color: var(--on-primary); border-color: var(--secondary); }
+    .rate-btn.is-selected-3 { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+    .rate-btn.is-selected-2 { background: var(--warning); color: var(--on-primary); border-color: var(--warning); }
+    .rate-btn.is-selected-1 { background: var(--error); color: var(--on-error); border-color: var(--error); }
+    .rate-btn.is-selected-ex { background: var(--on-surface-variant); color: var(--on-primary); border-color: var(--on-surface-variant); }
+
+    .rubric-levels-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .rubric-cell {
+      border: var(--hairline);
+      background: var(--background);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      text-align: start;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .rubric-cell:hover {
+      background: var(--surface-container);
+    }
+    .rubric-cell.is-active {
+      border-color: var(--primary);
+      background: var(--primary-container);
+      box-shadow: inset 0 2px 0 var(--primary);
+    }
+    .rubric-cell-head {
+      font-size: var(--label-size);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .rubric-cell-desc {
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+    .evidence-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .validation-hint {
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .validation-hint.is-error { color: var(--error); }
+    .validation-hint.is-ok { color: var(--secondary); }
+
+    /* PAR Dimensions */
+    .par-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .example-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .example-box {
+      padding: var(--space-sm) var(--space-md);
+      border: var(--hairline);
+      background: var(--background);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .example-box.is-bad {
+      border-inline-start: 3px solid var(--error);
+      background: var(--error-bg);
+    }
+    .example-box.is-good {
+      border-inline-start: 3px solid var(--secondary);
+      background: var(--positive-bg);
+    }
+
+    /* 9-Box Matrix */
+    .ninebox-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .matrix-wrapper {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .matrix-with-y {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: stretch;
+    }
+    .y-axis-labels {
+      display: grid;
+      grid-template-rows: repeat(3, 1fr);
+      gap: var(--space-sm);
+      align-items: center;
+      text-align: center;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      padding-inline-end: var(--space-xs);
+    }
+    .ninebox-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .box-cell {
+      min-height: 118px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      align-content: space-between;
+      text-align: start;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .box-cell:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .box-cell.is-selected {
+      border: 2px solid var(--primary);
+      background: var(--primary-container);
+      box-shadow: inset 0 3px 0 var(--outline);
+    }
+    .box-cell.is-user-match {
+      outline: 2px dashed var(--secondary);
+      outline-offset: -4px;
+    }
+    .box-cell-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .box-num {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: 2px 6px;
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded);
+    }
+    .box-cell.tier-high .box-num { background: var(--secondary); }
+    .box-cell.tier-risk .box-num { background: var(--error); }
+    .box-cell.tier-mid .box-num { background: var(--tertiary); }
+    .box-name-ar {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .box-name-en {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+    }
+    .x-axis-labels {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-sm);
+      text-align: center;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      padding-inline-start: 4.5rem;
+    }
+
+    /* Checklist & Tools */
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      cursor: pointer;
+    }
+    .checklist-item:hover {
+      background: var(--surface-container);
+    }
+    .checklist-item.is-checked {
+      background: var(--positive-bg);
+      border-color: var(--secondary);
+    }
+    .checklist-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      margin-top: 3px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--brass-rule);
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      margin-top: var(--space-xl);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .site-footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 960px) {
+      .toolbar-top-row,
+      .split-grid-wide,
+      .split-grid-equal,
+      .ninebox-layout,
+      .example-compare-grid {
+        grid-template-columns: 1fr;
+      }
+      .rubric-levels-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+      .title-band { padding: var(--space-lg) var(--space-md); }
+      .workspace-toolbar { padding: var(--space-md); }
+      .rubric-levels-grid { grid-template-columns: 1fr; }
+      .matrix-with-y { grid-template-columns: 1fr; }
+      .y-axis-labels { grid-template-columns: repeat(3, 1fr); grid-template-rows: auto; padding-inline-end: 0; }
+      .x-axis-labels { padding-inline-start: 0; }
+      .ninebox-grid { gap: var(--space-xs); }
+      .box-cell { min-height: 98px; padding: var(--space-xs) var(--space-sm); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Navy Title Band -->
+  <header class="title-band on-navy">
+    <div class="title-band-inner">
+      <div class="institution-bar">
+        <div class="institution-names">
+          <span class="institution-badge"><bdi dir="ltr">Brilliance Language School</bdi></span>
+          <span class="institution-divider" aria-hidden="true">|</span>
+          <span class="institution-badge"><bdi dir="ltr">Quality Assurance &amp; Professional Assessment Unit</bdi></span>
+        </div>
+        <div class="pilot-status-pill">
+          <i data-lucide="shield-check" aria-hidden="true" width="15" height="15"></i>
+          <span>التجربة المظلية <bdi dir="ltr">(Shadow Pilot 2026–2027)</bdi> • ميثاق الملاذ الآمن <bdi dir="ltr">Safe Harbor</bdi></span>
+        </div>
+      </div>
+      <div class="title-main">
+        <h1>المنظومة التفاعلية لحوكمة الأداء المعايرة (<bdi dir="ltr">2026–2027</bdi>) — <bdi dir="ltr">Brilliance Academy</bdi></h1>
+        <p class="lede">بيئة تشغيلية ومعرفية متكاملة لعزل الضوضاء السياقية، تطبيق استمارة الملاحظة الصفية المعايرة (<bdi dir="ltr">16</bdi> بنداً — <bdi dir="ltr">BARS 1–4</bdi>)، تقييم المرونة الإدراكية والإمكانات (<bdi dir="ltr">PAR</bdi>)، واستكشاف مصفوفة المواهب (<bdi dir="ltr">9-Box</bdi>) وأدوات فريق الجودة.</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Workspace Filter & Section Switcher -->
+  <section class="workspace-toolbar" aria-label="أدوات البحث والتنقل بين الأقسام">
+    <div class="workspace-toolbar-inner">
+      <div class="toolbar-top-row">
+        <div class="field-group">
+          <label class="field-label" for="global-search">
+            <i data-lucide="search" aria-hidden="true" width="14" height="14"></i>
+            <span>بحث سريع في البنود الـ 16، أمثلة الميدان، أبعاد PAR، الصناديق التسعة، وقائمة المراجعة</span>
+          </label>
+          <input type="search" id="global-search" class="input-control" placeholder="مثال: ICQs، انقطاع الإنترنت، A2، الخبير التخصصي، C/C، الفصحى…" oninput="handleGlobalSearch(this.value)">
+        </div>
+        <div class="field-group">
+          <span class="field-label">
+            <i data-lucide="users" aria-hidden="true" width="14" height="14"></i>
+            <span>تخصيص العرض حسب الدور الوظيفي</span>
+          </span>
+          <div class="role-filter-row" role="group" aria-label="تصفية حسب الدور">
+            <button type="button" class="btn btn-ghost" data-role="all" aria-pressed="true" onclick="setRoleFilter('all')">الكل</button>
+            <button type="button" class="btn btn-ghost" data-role="teacher" aria-pressed="false" onclick="setRoleFilter('teacher')">المعلم</button>
+            <button type="button" class="btn btn-ghost" data-role="hod" aria-pressed="false" onclick="setRoleFilter('hod')">رئيس القسم (HOD)</button>
+            <button type="button" class="btn btn-ghost" data-role="qa" aria-pressed="false" onclick="setRoleFilter('qa')">أخصائي الجودة (QA)</button>
+          </div>
+        </div>
+      </div>
+
+      <nav class="section-nav" aria-label="التبديل بين أقسام المنظومة">
+        <button type="button" class="nav-tab is-active" data-section="all" aria-pressed="true" onclick="switchSection('all')">
+          <i data-lucide="layout-grid" aria-hidden="true" width="15" height="15"></i>
+          <span>عرض كافة الأقسام</span>
+        </button>
+        <button type="button" class="nav-tab" data-section="sec-noise" aria-pressed="false" onclick="switchSection('sec-noise')">
+          <span>1. عزل الضوضاء والحاسبة</span>
+        </button>
+        <button type="button" class="nav-tab" data-section="sec-rubric" aria-pressed="false" onclick="switchSection('sec-rubric')">
+          <span>2. استمارة التقييم (16 بنداً)</span>
+        </button>
+        <button type="button" class="nav-tab" data-section="sec-par" aria-pressed="false" onclick="switchSection('sec-par')">
+          <span>3. استمارة PAR والملاذ الآمن</span>
+        </button>
+        <button type="button" class="nav-tab" data-section="sec-ninebox" aria-pressed="false" onclick="switchSection('sec-ninebox')">
+          <span>4. مصفوفة الصناديق التسعة</span>
+        </button>
+        <button type="button" class="nav-tab" data-section="sec-tools" aria-pressed="false" onclick="switchSection('sec-tools')">
+          <span>5. أدوات فريق الجودة</span>
+        </button>
+      </nav>
+    </div>
+  </section>
+
+  <!-- 3. Main Dashboard Canvas -->
+  <main class="page-grid" id="main-workspace">
+
+    <!-- Executive KPI Statement Cards -->
+    <section aria-label="مؤشرات الحوكمة الحية">
+      <div class="kpi-grid">
+        <article class="figure-card">
+          <div class="figure-label">
+            <span>المتوسط السلوكي الحالي (استمارة 16 بنداً)</span>
+            <span class="stamp-tag is-navy"><bdi dir="ltr">BARS 1–4</bdi></span>
+          </div>
+          <div class="figure-value tabular-num" id="kpi-bar-score">—</div>
+          <div class="figure-delta" id="kpi-bar-sub">اختر التقديرات في القسم (2) للاحتساب الفوري</div>
+        </article>
+
+        <article class="figure-card">
+          <div class="figure-label">
+            <span>نصاب الزيارة وحالة الاستبعادات</span>
+            <span class="stamp-tag" id="kpi-validity-badge">في الانتظار</span>
+          </div>
+          <div class="figure-value tabular-num" id="kpi-counts">0 / 16</div>
+          <div class="figure-delta" id="kpi-counts-sub">النصاب المعتمد: <bdi dir="ltr">≥ 8</bdi> كفاءات مقيّمة و <bdi dir="ltr">&lt; 3</bdi> استبعادات</div>
+        </article>
+
+        <article class="figure-card">
+          <div class="figure-label">
+            <span>موثوقية القرار والاتفاق</span>
+            <span class="stamp-tag is-positive"><bdi dir="ltr">Spearman-Brown</bdi></span>
+          </div>
+          <div class="figure-value tabular-num"><bdi dir="ltr">r = 0.76</bdi></div>
+          <div class="figure-delta is-positive">عبر <bdi dir="ltr">k = 6</bdi> زيارات مصغرة (15 د) • كابا الموزون <bdi dir="ltr">κw ≥ 0.75</bdi></div>
+        </article>
+
+        <article class="figure-card">
+          <div class="figure-label">
+            <span>حوكمة المرحلة الثانية (<bdi dir="ltr">PAR &amp; 9-Box</bdi>)</span>
+            <span class="stamp-tag is-warning">مجمّدة أثناء التجربة</span>
+          </div>
+          <div class="figure-value tabular-num" id="kpi-par-score">—</div>
+          <div class="figure-delta" id="kpi-par-sub">تُفعّل فقط بعد اعتماد بوابة اليوم الـ 90 (<bdi dir="ltr">Day-90 Go</bdi>)</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Role Guidance Strip -->
+    <div class="callout is-navy" id="role-guidance-banner">
+      <strong>توجيه الدور الوظيفي (<span id="role-guidance-title">النظرة المؤسسية الشاملة</span>):</strong>
+      <span id="role-guidance-text">تجمع هذه المنظومة بين عزل الضوضاء السياقية (Track 1)، والملاحظة المعايرة (Track 2)، والحوار التدريبي المغلق (O-E-A-P)، وأفق المرحلة الثانية (PAR &amp; 9-Box) لضمان عدالة القياس وحماية الأمان النفسي للمعلم.</span>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 1: NOISE BUFFER & CONTEXT ISOLATION                         -->
+    <!-- =================================================================== -->
+    <section id="sec-noise" class="module-section" data-section-id="sec-noise">
+      <div class="section-head">
+        <div class="section-head-titles">
+          <span class="section-kicker">القسم 01 • <bdi dir="ltr">Track 1: Context &amp; Environmental Noise Buffer</bdi></span>
+          <h2>لوحة الفهم السريع وعزل الضوضاء السياقية</h2>
+          <p class="section-sub">نفصل المهارة التدريسية الحقيقية للمعلم (<bdi dir="ltr">S</bdi>) عن ضوضاء الظروف الصفية وانحراف المقيّم قبل إصدار أي حكم أو تفعيل مسار دعم.</p>
+        </div>
+        <span class="stamp-tag is-positive">القاعدة الذهبية: عزل الضوضاء قبل الحكم</span>
+      </div>
+
+      <!-- 1.1 Equation + Spearman-Brown Reliability Chart -->
+      <div class="split-grid-wide">
+        <div class="panel">
+          <div class="panel-title">
+            <span>معادلة تفكيك الدرجة الصفية وحماية المعلم</span>
+            <span class="stamp-tag is-navy"><bdi dir="ltr">Y = S + C + R + ε</bdi></span>
+          </div>
+          <p>في الزيارة التقليدية الواحدة (45 دقيقة)، تعود أكثر من <strong>50%</strong> من الفروقات في الدرجات (<bdi dir="ltr">SNR &lt; 1.0</bdi>) إلى ظروف عابرة أو اختلاف تشدد المقيّمين، لا إلى كفاءة المعلم الفعلية. لذلك تفكك المنظومة الدرجة المرصودة إلى أربعة مكونات:</p>
+          <div class="equation-box">
+            <div class="equation-display"><bdi dir="ltr">Y = S + C + R + ε</bdi></div>
+            <div class="equation-parts">
+              <div class="eq-part">
+                <span class="eq-symbol">Y — الدرجة المرصودة</span>
+                <span>الرقم الظاهر في استمارة الملاحظة عقب الحصة مباشرة.</span>
+              </div>
+              <div class="eq-part is-signal">
+                <span class="eq-symbol">S — المهارة الحقيقية</span>
+                <span>الأداء البيداغوجي الفعلي للمعلم — <strong>العنصر الوحيد المستهدف بالقياس</strong>.</span>
+              </div>
+              <div class="eq-part">
+                <span class="eq-symbol">C — السياق الصفي</span>
+                <span>توقيت الحصة، الغياب <bdi dir="ltr">&gt; 40%</bdi>، حالات الدمج، والأعطال <bdi dir="ltr">≥ 10</bdi> دقائق (يُعزل بـ <bdi dir="ltr">Track 1</bdi>).</span>
+              </div>
+              <div class="eq-part">
+                <span class="eq-symbol">R + ε — انحراف المقيّم والخطأ</span>
+                <span>ضوضاء المستوى والنمط والمناسبة (تُضبط بمعايرة <bdi dir="ltr">κw ≥ 0.75</bdi> وتكرار 6 زيارات).</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-soft">
+            <div class="field-group">
+              <label class="field-label" for="sb-visits-slider">
+                <span>اختبر معادلة <bdi dir="ltr">Spearman-Brown</bdi>: عدد الزيارات المصغرة المستقلة (15 دقيقة لكل زيارة):</span>
+                <strong class="tabular-num" id="sb-visits-label">6 زيارات</strong>
+              </label>
+              <input type="range" id="sb-visits-slider" min="1" max="8" step="1" value="6" oninput="updateSpearmanBrown(this.value)">
+            </div>
+            <div class="split-grid-equal">
+              <div>
+                <span class="field-label">معامل الموثوقية الإحصائية (<bdi dir="ltr">r</bdi>)</span>
+                <div class="figure-value tabular-num" id="sb-reliability-val">0.76</div>
+              </div>
+              <div>
+                <span class="field-label">الحكم الإحصائي على القرار</span>
+                <div id="sb-verdict-badge" class="stamp-tag is-positive">مستوى آمن ومعتمد لاتخاذ قرارات عادلة</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <span>منحنى ارتفاع الموثوقية مع تعدد الزيارات المصغرة</span>
+            <span class="stamp-tag">موثوقية الزيارة الواحدة = 0.35</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="reliability-chart" aria-label="مخطط ارتفاع الموثوقية الإحصائية من زيارة واحدة إلى 8 زيارات"></canvas>
+          </div>
+          <p class="section-sub">الاعتماد على زيارة تفتيشية واحدة طويلة يضع القرار عند موثوقية <bdi dir="ltr">0.35</bdi> فقط، بينما يرفعها الانتقال إلى <bdi dir="ltr">k = 6</bdi> جولات مصغرة (15 دقيقة) إلى <bdi dir="ltr">0.76</bdi>.</p>
+        </div>
+      </div>
+
+      <!-- 1.2 Interactive Exclusion Decision Card + Visit Quorum Rules -->
+      <div class="split-grid-equal">
+        <div class="panel">
+          <div class="panel-title">
+            <span>بطاقة القرار التفاعلية لرموز الاستبعاد (<bdi dir="ltr">N/O • C/C • N/A</bdi>)</span>
+            <span class="stamp-tag is-error">يُحظر منح درجة صفر</span>
+          </div>
+          <p>اختر الحالة التي واجهتها داخل الحصة لتحديد الرمز الصحيح والإجراء الحوكمي الملزم:</p>
+          <div class="wizard-options" role="group" aria-label="اختر سبب عدم تقييم البند">
+            <button type="button" class="wizard-btn" data-wizard="no" aria-pressed="true" onclick="selectExclusionCase('no')">
+              <span>لم تتوفر فرصة لملاحظة البند بسبب مرحلة الحصة القصيرة (15 دقيقة)</span>
+              <span class="stamp-tag is-navy"><bdi dir="ltr">N/O</bdi></span>
+            </button>
+            <button type="button" class="wizard-btn" data-wizard="cc" aria-pressed="false" onclick="selectExclusionCase('cc')">
+              <span>توفرت الفرصة نظرياً لكن حال دونها عطل تقني (≥10 د) أو غياب (&gt;40%) أو صيانة</span>
+              <span class="stamp-tag is-warning"><bdi dir="ltr">C/C</bdi></span>
+            </button>
+            <button type="button" class="wizard-btn" data-wizard="na" aria-pressed="false" onclick="selectExclusionCase('na')">
+              <span>المؤشر غير معني بطبيعة المادة إطلاقاً (مثل لغة أجنبية في مادة وطنية غير لغوية)</span>
+              <span class="stamp-tag"><bdi dir="ltr">N/A</bdi></span>
+            </button>
+          </div>
+          <div class="callout is-navy" id="wizard-result-box">
+            <strong id="wizard-result-title">الرمز المعتمد: N/O (غير مُلاحَظ — Not Observed)</strong>
+            <p id="wizard-result-desc">يُسجّل مباشرة في البطاقة مع توضيح الشريحة الزمنية التي لوحظت من الحصة. يُستبعد البند من البسط والمقام ولا يُحتسب صفراً، وتُستكمل ملاحظة الكفاءة في جولة مصغرة لاحقة.</p>
+            <div id="wizard-result-rule" class="validation-hint is-ok">الاعتماد: مباشر من المقيّم + الالتزام بعدم تجاوز إجمالي الاستبعادات (2 كحد أقصى).</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <span>قواعد نصاب الزيارة الصالحة والمقارنة المرجعية</span>
+            <span class="stamp-tag">حماية المقام الحسابي</span>
+          </div>
+          <table class="code-comparison-table">
+            <thead>
+              <tr>
+                <th>القاعدة الحوكمية</th>
+                <th>الحد المعتمد</th>
+                <th>الأثر الإجرائي</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>الحد الأدنى للكفاءات المقيّمة</strong></td>
+                <td class="tabular-num"><bdi dir="ltr">≥ 8</bdi> كفاءات</td>
+                <td>موزعة عبر المجالات الثلاثة لاعتماد الزيارة كعينة قياس صالحة.</td>
+              </tr>
+              <tr>
+                <td><strong>حد الاستبعادات الأقصى</strong></td>
+                <td class="tabular-num"><bdi dir="ltr">≥ 3</bdi> استبعادات</td>
+                <td>عند بلوغ 3 بنود فأكثر (<bdi dir="ltr">N/O + C/C</bdi>) تُلغى الزيارة وتُعاد جدولتها بلا أثر سلبي.</td>
+              </tr>
+              <tr>
+                <td><strong>شرط مصادقة <bdi dir="ltr">C/C</bdi></strong></td>
+                <td class="tabular-num">خلال <bdi dir="ltr">24</bdi> ساعة</td>
+                <td>يتطلب توثيقاً موضوعياً في <bdi dir="ltr">Track 1</bdi> واعتماداً من وحدة الجودة خلال 24 ساعة.</td>
+              </tr>
+              <tr>
+                <td><strong>اكتمال سجل السياق</strong></td>
+                <td class="tabular-num"><bdi dir="ltr">≥ 95%</bdi> أسبوعياً</td>
+                <td>مؤشر التزام المقيّمين بتوثيق التوقيت والحضور والأعطال في المرحلة التجريبية.</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="callout is-positive">
+            <strong>ملاحظة البند 13 (استخدام اللغة المنشودة):</strong>
+            <span>في مواد اللغة العربية والتربية الإسلامية لا يُضبط على <bdi dir="ltr">N/O</bdi> أو <bdi dir="ltr">N/A</bdi>، بل يُقيَّم التزام المعلم باللغة العربية الفصحى وسلامة اللغة المناسبة للمحتوى.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.3 Interactive Visit Average Calculator (Excluding N/O, C/C, N/A) -->
+      <div class="panel">
+        <div class="panel-title">
+          <span>الحاسبة التفاعلية لمتوسط الزيارة بعد عزل الاستبعادات (دون احتساب أصفار)</span>
+          <div class="role-filter-row">
+            <button type="button" class="btn btn-ghost" onclick="loadCalcPreset('guide')">مثال الدليل (8 بنود = 75%)</button>
+            <button type="button" class="btn btn-ghost" onclick="loadCalcPreset('excellent')">زيارة نموذجية مع عطل تقني</button>
+            <button type="button" class="btn btn-ghost" onclick="loadCalcPreset('reschedule')">حالة إعادة جدولة (4 استبعادات)</button>
+          </div>
+        </div>
+        <p>المعادلة الديناميكية في البوابة: <bdi dir="ltr">[ مجموع درجات البنود المقيّمة (1–4) ÷ (عدد البنود المقيّمة × 4) ] × 100</bdi>. عدّل عدد البنود في كل فئة وشاهد أثر حماية المعلم:</p>
+
+        <div class="calc-inputs">
+          <div class="field-group">
+            <label class="field-label" for="calc-c4">بنود مستوى 4 (متميز)</label>
+            <input type="number" id="calc-c4" class="input-control tabular-num" min="0" max="16" value="2" oninput="recalcNoiseCalculator()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="calc-c3">بنود مستوى 3 (كفء)</label>
+            <input type="number" id="calc-c3" class="input-control tabular-num" min="0" max="16" value="4" oninput="recalcNoiseCalculator()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="calc-c2">بنود مستوى 2 (نامٍ)</label>
+            <input type="number" id="calc-c2" class="input-control tabular-num" min="0" max="16" value="2" oninput="recalcNoiseCalculator()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="calc-c1">بنود مستوى 1 (فجوة)</label>
+            <input type="number" id="calc-c1" class="input-control tabular-num" min="0" max="16" value="0" oninput="recalcNoiseCalculator()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="calc-no">مستبعد <bdi dir="ltr">N/O</bdi></label>
+            <input type="number" id="calc-no" class="input-control tabular-num" min="0" max="16" value="1" oninput="recalcNoiseCalculator()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="calc-cc">مستبعد <bdi dir="ltr">C/C</bdi></label>
+            <input type="number" id="calc-cc" class="input-control tabular-num" min="0" max="16" value="1" oninput="recalcNoiseCalculator()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="calc-na">غير منطبق <bdi dir="ltr">N/A</bdi></label>
+            <input type="number" id="calc-na" class="input-control tabular-num" min="0" max="16" value="0" oninput="recalcNoiseCalculator()">
+          </div>
+        </div>
+
+        <div class="split-grid-equal">
+          <div class="panel-soft">
+            <div class="figure-label">
+              <span>النتيجة العادلة المعتمدة (بعد استبعاد غير المقيّم)</span>
+              <span class="stamp-tag is-positive" id="calc-validity-tag">زيارة صالحة</span>
+            </div>
+            <div class="split-grid-equal">
+              <div>
+                <span class="field-label">النسبة المئوية</span>
+                <div class="figure-value tabular-num" id="calc-fair-pct">75.0%</div>
+              </div>
+              <div>
+                <span class="field-label">المتوسط (من 4.00)</span>
+                <div class="figure-value tabular-num" id="calc-fair-avg">3.00</div>
+              </div>
+            </div>
+            <div class="bar-meter-track"><div class="bar-meter-fill" id="calc-fair-bar" style="width: 75%"></div></div>
+            <p class="section-sub" id="calc-formula-trace">الحساب: 24 نقطة ÷ (8 بنود × 4 = 32) × 100 = 75.0%</p>
+          </div>
+
+          <div class="panel-soft">
+            <div class="figure-label">
+              <span>مقارنة الحماية: لو حُسبت الاستبعادات كـ «صفر» ظلماً</span>
+              <span class="stamp-tag is-error">ممنوع حوكمياً</span>
+            </div>
+            <div class="split-grid-equal">
+              <div>
+                <span class="field-label">النسبة المضللة بالصفر</span>
+                <div class="figure-value tabular-num" id="calc-zero-pct">60.0%</div>
+              </div>
+              <div>
+                <span class="field-label">فارق الظلم المُزال</span>
+                <div class="figure-value tabular-num" id="calc-diff-pts">+15.0%</div>
+              </div>
+            </div>
+            <div class="bar-meter-track"><div class="bar-meter-fill is-error" id="calc-zero-bar" style="width: 60%"></div></div>
+            <p class="section-sub" id="calc-quorum-alert">تذكير: في النموذج الكامل (16 بنداً)، يُشترط <bdi dir="ltr">≥ 8</bdi> بنود مقيّمة وألا تتجاوز الاستبعادات (<bdi dir="ltr">N/O + C/C</bdi>) بندين.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.4 Field Scenarios -->
+      <div class="panel">
+        <div class="panel-title">
+          <span>أمثلة واقعية من الميدان لحالات عزل الضوضاء والظرف الصفي</span>
+          <span class="stamp-tag">سيناريوهات تطبيقية</span>
+        </div>
+        <div class="card-grid-3" id="noise-scenarios-grid"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 2: 16-ITEM OBSERVATION FORM WITH FULL RUBRIC                -->
+    <!-- =================================================================== -->
+    <section id="sec-rubric" class="module-section" data-section-id="sec-rubric">
+      <div class="section-head">
+        <div class="section-head-titles">
+          <span class="section-kicker">القسم 02 • <bdi dir="ltr">Quality Observation Form (v4 — 2026–2027)</bdi></span>
+          <h2>استمارة التقييم المعايرة (16 بنداً) مع <bdi dir="ltr">Rubric</bdi> السلوك الكامل</h2>
+          <p class="section-sub">المستوى <strong>3 (كفء)</strong> هو خط الأساس المهني السليم وليس قصوراً. الدرجات <strong>(4)</strong> و<strong>(2)</strong> و<strong>(1)</strong> تتطلب شاهداً سلوكياً وصفياً إلزامياً (15 حرفاً على الأقل)، واختيار <strong>C/C</strong> يتطلب تحديد نوع العائق.</p>
+        </div>
+        <div class="role-filter-row">
+          <button type="button" class="btn btn-secondary" onclick="loadSampleObservation()">تحميل زيارة نموذجية</button>
+          <button type="button" class="btn btn-ghost" onclick="exportObservationSummary()">تصدير التقرير <bdi dir="ltr">CSV</bdi></button>
+          <button type="button" class="btn btn-ghost" id="btn-reset-obs" onclick="resetObservationForm(this)">تفريغ الاستمارة</button>
+        </div>
+      </div>
+
+      <!-- Pre-Observation Track 1 Header inside Form -->
+      <div class="panel">
+        <div class="panel-title">
+          <span>بيانات ما قبل الملاحظة وعزل الضوضاء (<bdi dir="ltr">Track 1 Context Log</bdi>)</span>
+          <span class="stamp-tag is-navy" id="obs-mode-badge">زيارة تجريبية (Pilot) — موجهة للتدريب فقط</span>
+        </div>
+        <div class="calc-inputs">
+          <div class="field-group">
+            <label class="field-label" for="obs-mode">نوع الزيارة والحوكمة</label>
+            <select id="obs-mode" class="select-control" onchange="updateObsContext()">
+              <option value="pilot">تجريبي / معايرة (Pilot) — تحفظ في Safe Harbor</option>
+              <option value="par">رسمي (Formal PAR) — بعد بوابة اليوم 90</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="obs-subject">المادة الدراسية (لتطبيق قاعدة البند 13 تلقائياً)</label>
+            <select id="obs-subject" class="select-control" onchange="handleSubjectChange(this.value)">
+              <option value="foreign">اللغة الإنجليزية / مواد اللغات الأجنبية (IG / American)</option>
+              <option value="arabic">اللغة العربية / التربية الإسلامية (تقييم الفصحى)</option>
+              <option value="nonlang">الرياضيات / العلوم بالعربية / الدراسات (غير أجنبية)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="obs-slot">التوقيت والجدول</label>
+            <select id="obs-slot" class="select-control" onchange="updateObsContext()">
+              <option value="p1">الحصة الأولى الصباحية (P1)</option>
+              <option value="mid">حصة منتصف اليوم</option>
+              <option value="postbreak">مباشرة بعد الفسحة / التربية الرياضية</option>
+              <option value="late">الحصة الأخيرة المتأخرة</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="obs-attendance">نسبة الحضور الفعلي (%)</label>
+            <input type="number" id="obs-attendance" class="input-control tabular-num" min="0" max="100" value="92" oninput="updateObsContext()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="obs-tech-mins">عطل تقني / ضوضاء (دقيقة)</label>
+            <input type="number" id="obs-tech-mins" class="input-control tabular-num" min="0" max="45" value="0" oninput="updateObsContext()">
+          </div>
+        </div>
+        <div id="obs-context-alert" class="callout is-warning" style="display: none;"></div>
+      </div>
+
+      <!-- Live Observation Summary Strip -->
+      <div class="form-sticky-summary" aria-live="polite">
+        <div class="summary-metrics-row">
+          <div>
+            <span class="field-label">البنود المقيّمة (1–4)</span>
+            <div class="figure-value tabular-num" id="obs-sum-rated">0 / 16</div>
+          </div>
+          <div>
+            <span class="field-label">الاستبعادات (<bdi dir="ltr">N/O + C/C + N/A</bdi>)</span>
+            <div class="figure-value tabular-num" id="obs-sum-excluded">0</div>
+          </div>
+          <div>
+            <span class="field-label">المتوسط السلوكي (من 4.00)</span>
+            <div class="figure-value tabular-num" id="obs-sum-avg">—</div>
+          </div>
+          <div>
+            <span class="field-label">النسبة المئوية المحوكمة</span>
+            <div class="figure-value tabular-num" id="obs-sum-pct">—</div>
+          </div>
+          <div>
+            <span class="field-label">اكتمال الشواهد الإلزامية</span>
+            <div class="figure-value tabular-num" id="obs-sum-evidence">سليم</div>
+          </div>
+        </div>
+
+        <div class="domain-pills" id="obs-domain-breakdown"></div>
+        <div id="obs-quorum-banner" class="callout is-navy"></div>
+      </div>
+
+      <!-- Domain Filter Bar for 16 Items -->
+      <div class="role-filter-row" role="group" aria-label="تصفية البنود حسب المجال">
+        <button type="button" class="btn btn-ghost" data-domain="all" aria-pressed="true" onclick="filterRubricDomain('all')">كل البنود (16)</button>
+        <button type="button" class="btn btn-ghost" data-domain="d1" aria-pressed="false" onclick="filterRubricDomain('d1')">المجال 1: التخطيط والعرض (1–5)</button>
+        <button type="button" class="btn btn-ghost" data-domain="d2" aria-pressed="false" onclick="filterRubricDomain('d2')">المجال 2: الإدارة والتنفيذ (6–12)</button>
+        <button type="button" class="btn btn-ghost" data-domain="d3" aria-pressed="false" onclick="filterRubricDomain('d3')">المجال 3: التواصل والتغذية الراجعة (13–16)</button>
+      </div>
+
+      <!-- 16 Items Container -->
+      <div id="rubric-items-container" class="module-section"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 3: PAR POTENTIAL & AGILITY + SAFE HARBOR                    -->
+    <!-- =================================================================== -->
+    <section id="sec-par" class="module-section" data-section-id="sec-par">
+      <div class="section-head">
+        <div class="section-head-titles">
+          <span class="section-kicker">القسم 03 • <bdi dir="ltr">Track 4: Calibrated PAR Dimensions (Phase 2)</bdi></span>
+          <h2>استمارة <bdi dir="ltr">PAR</bdi> (الإمكانات والمرونة الإدراكية) وضوابط الملاذ الآمن</h2>
+          <p class="section-sub">تُقاس الإمكانات على المقياس السلوكي الرباعي نفسه (1–4 أو <bdi dir="ltr">N/O</bdi>) لضمان الاتساق التام مع محور الأداء، مع قاعدة صارمة: <strong>السلوك الواحد يبرر بُعداً واحداً فقط</strong>.</p>
+        </div>
+        <span class="stamp-tag is-warning">مجمّدة طوال الـ 90 يوماً التجريبية</span>
+      </div>
+
+      <!-- Safe Harbor & Phase 2 Freeze Governance -->
+      <div class="split-grid-equal">
+        <div class="callout is-warning">
+          <strong>ضوابط تجميد المرحلة الثانية وميثاق الملاذ الآمن (<bdi dir="ltr">Safe Harbor</bdi>):</strong>
+          <ul>
+            <li>تُجمّد درجات <bdi dir="ltr">PAR</bdi> ومصفوفة <bdi dir="ltr">9-Box</bdi> بالكامل طوال فترة التجربة المظلية (90 يوماً)، ولا تُفعّل إلا بعد اجتياز بوابتي اليوم الـ 45 واليوم الـ 90 (<bdi dir="ltr">Day-90 Go</bdi>).</li>
+            <li>سجلات الملاحظة والكوتشينج (<bdi dir="ltr">O-E-A-P</bdi>) سرية ومحمية بموجب ميثاق <bdi dir="ltr">Safe Harbor</bdi> وقانون حماية البيانات الشخصية رقم 151 لسنة 2020؛ يُحظر استخدامها إدارياً أو مالياً أو بأثر رجعي.</li>
+            <li>تلتزم المدرسة بعدم جمع أو تقييم أي بيانات تخص عمل المعلم خارج الحصة الصفية أو الدروس الخصوصية.</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <span>تدقيق العدالة وسياق التعرض (<bdi dir="ltr">Track 1 Fairness Audit</bdi>)</span>
+            <span class="stamp-tag is-navy">إلزامي قبل التقييم</span>
+          </div>
+          <p>قبل تقدير أبعاد <bdi dir="ltr">PAR</bdi> الأربعة، يوثق المراجع ثلاث حقائق لضمان تكافؤ الفرص؛ وإذا غابت فرصة الظهور يُسجّل البُعد <bdi dir="ltr">N/O</bdi> دون منح صفر:</p>
+          <div class="wizard-options">
+            <label class="checklist-item">
+              <input type="checkbox" id="par-audit-1" checked onchange="saveAllState()">
+              <span>1. فرص القيادة والتعرض للأقران (هل أتيحت للمعلم مشاركة موارد أو نمذجة أو قيادة داخل القسم؟)</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" id="par-audit-2" checked onchange="saveAllState()">
+              <span>2. التعرض للكوتشينج والتغذية الراجعة (هل تلقى المعلم جلسات <bdi dir="ltr">O-E-A-P</bdi> مكتملة بوضوح؟)</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" id="par-audit-3" onchange="saveAllState()">
+              <span>3. التحديات السياقية (تدريس مناهج مستحدثة أو صفوف حرجة أو كثافة حالات دمج موثقة)</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live PAR Summary -->
+      <div class="form-sticky-summary">
+        <div class="summary-metrics-row">
+          <div>
+            <span class="field-label">متوسط أبعاد <bdi dir="ltr">PAR</bdi> الأربعة</span>
+            <div class="figure-value tabular-num" id="par-summary-avg">—</div>
+          </div>
+          <div>
+            <span class="field-label">تصنيف الإمكانات (محور <bdi dir="ltr">Y</bdi>)</span>
+            <div class="figure-value" id="par-summary-tier">قيد التحديد</div>
+          </div>
+          <div>
+            <span class="field-label">قاعدة الشاهد الواحد لبُعد واحد</span>
+            <div class="figure-delta" id="par-evidence-status">تُشترط شواهد مستقلة للدرجات 1 و 2 و 4</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 PAR Dimensions Container -->
+      <div id="par-dimensions-container" class="module-section"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 4: CALIBRATED 9-BOX MATRIX                                  -->
+    <!-- =================================================================== -->
+    <section id="sec-ninebox" class="module-section" data-section-id="sec-ninebox">
+      <div class="section-head">
+        <div class="section-head-titles">
+          <span class="section-kicker">القسم 04 • <bdi dir="ltr">Calibrated Nine-Box Matrix (Phase 2 Strategic Horizon)</bdi></span>
+          <h2>شبكة مصفوفة الصناديق التسعة (<bdi dir="ltr">9-Box Matrix</bdi>) التفاعلية</h2>
+          <p class="section-sub">تقاطع محور الأداء <bdi dir="ltr">X</bdi> (<bdi dir="ltr">BARS 1–4</bdi>) مع محور الإمكانات <bdi dir="ltr">Y</bdi> (<bdi dir="ltr">PAR 1–4</bdi>) على مقياس رباعي متسق 100%. انقر على أي مربع لاستكشاف المسار التطويري والمثال الميداني.</p>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="locateUserInNineBox()">تحديد الخانة المطابقة لتقديراتي الحالية</button>
+      </div>
+
+      <div class="ninebox-layout">
+        <div class="panel">
+          <div class="panel-title">
+            <span>خريطة التقاطع (انقر على أي مربع من 1 إلى 9)</span>
+            <span class="stamp-tag is-navy">حق التظلم خلال 5 أيام عمل</span>
+          </div>
+
+          <div class="matrix-wrapper">
+            <div class="matrix-with-y">
+              <div class="y-axis-labels" aria-hidden="true">
+                <div>إمكانات مرتفعة<br><span class="tabular-num">(Y: L4)</span></div>
+                <div>إمكانات متوسطة<br><span class="tabular-num">(Y: L3)</span></div>
+                <div>إمكانات مقيدة<br><span class="tabular-num">(Y: L1–L2)</span></div>
+              </div>
+              <div class="ninebox-grid" id="ninebox-grid" role="grid" aria-label="مصفوفة الصناديق التسعة"></div>
+            </div>
+            <div class="x-axis-labels" aria-hidden="true">
+              <div>أداء منخفض <span class="tabular-num">(X: L1–L2)</span></div>
+              <div>أداء متوسط <span class="tabular-num">(X: L3)</span></div>
+              <div>أداء مرتفع <span class="tabular-num">(X: L4)</span></div>
+            </div>
+          </div>
+
+          <div class="callout is-positive" id="ninebox-live-locator">
+            <strong>الربط الحي مع استمارتي الأداء والإمكانات:</strong>
+            <span id="ninebox-live-text">أدخل تقديرات في القسم (2) والقسم (3) لتحديد موقع التسكين الافتراضي تلقائياً بإطار متقطع.</span>
+          </div>
+        </div>
+
+        <!-- Adjacent Detail Card (Spatial Contiguity) -->
+        <aside class="panel" id="ninebox-detail-panel" aria-live="polite">
+          <div class="panel-title">
+            <span id="nb-detail-title">9. قائد مستقبلي (Star Leader)</span>
+            <span class="stamp-tag is-positive" id="nb-detail-coords">X: مرتفع (L4) × Y: مرتفع (L4)</span>
+          </div>
+          <div class="panel-soft">
+            <span class="field-label">وصف الحالة السلوكية والمهنية</span>
+            <p id="nb-detail-behavior"></p>
+          </div>
+          <div class="panel-soft">
+            <span class="field-label">المسار التطويري والتنظيمي المعتمد (المرحلة الثانية)</span>
+            <p id="nb-detail-pathway"></p>
+          </div>
+          <div class="callout is-navy">
+            <strong>مثال واقعي من أرض الواقع:</strong>
+            <p id="nb-detail-example"></p>
+          </div>
+          <p class="section-sub">ضمانة العدالة: يمتلك المعلم حق الاطلاع، إرفاق رد مكتوب، وتقديم تظلم رسمي خلال 5 أيام عمل ليبتّ فيه مقيّم ثالث مستقل.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 5: QA SPECIALIST TOOLKIT                                    -->
+    <!-- =================================================================== -->
+    <section id="sec-tools" class="module-section" data-section-id="sec-tools">
+      <div class="section-head">
+        <div class="section-head-titles">
+          <span class="section-kicker">القسم 05 • <bdi dir="ltr">QA Field Toolkit &amp; Verifier Gate</bdi></span>
+          <h2>أدوات مساعدة سريعة لفريق الجودة والمقيّم المعاير</h2>
+          <p class="section-sub">مقارنة مرجعية بين أدوات الحوكمة الأربع، مع قائمة المراجعة الميدانية التفاعلية وقاموس المصطلحات الثنائي.</p>
+        </div>
+        <span class="stamp-tag is-error">فصل صارم: الميسّر ≠ المدقّق المستقل</span>
+      </div>
+
+      <!-- 5.1 Quick Comparison Table of the 4 Instruments -->
+      <div class="panel">
+        <div class="panel-title">
+          <span>مقارنة سريعة بين أدوات المنظومة الأربع</span>
+          <span class="stamp-tag is-navy">حوكمة <bdi dir="ltr">O-E-A-P</bdi> وبوابة التحقق</span>
+        </div>
+        <div style="overflow-x: auto;">
+          <table class="code-comparison-table">
+            <thead>
+              <tr>
+                <th>وجه المقارنة</th>
+                <th>1. استمارة الملاحظة (<bdi dir="ltr">BARS 1–4</bdi>)</th>
+                <th>2. سجل السياق (<bdi dir="ltr">Track 1 Noise Buffer</bdi>)</th>
+                <th>3. سجل الكوتشينج (<bdi dir="ltr">O-E-A-P</bdi>)</th>
+                <th>4. التحقق المستقل (<bdi dir="ltr">Verifier Gate</bdi>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>الهدف الأساسي</strong></td>
+                <td>رصد المهارة التدريسية الحقيقية عبر 16 بنداً بشواهد وصفية.</td>
+                <td>عزل الظروف البيئية والتقنية والزمنية قبل احتساب الدرجة.</td>
+                <td>تحويل الفجوة (مستوى 1 أو متكرر 2) إلى خطة ممارسة ومحاكاة الثلاثاء (20 د).</td>
+                <td>التحقق الحيادي من ثبات المهارة عند المستوى 3 فأكثر وإغلاق التذكرة.</td>
+              </tr>
+              <tr>
+                <td><strong>التوقيت المعتمد</strong></td>
+                <td>أثناء الزيارة المصغرة (15 د) وإتاحة الأدلة قبل الجلسة بـ 24 ساعة.</td>
+                <td>قبل وأثناء الحصة، ومصادقة <bdi dir="ltr">C/C</bdi> خلال 24 ساعة.</td>
+                <td>عقب ثبوت مستوى 2 مكرر أو تأكيد مستوى 1 من مقيّم ثانٍ خلال 5 أيام.</td>
+                <td>بعد تطبيق خطة الممارسة والمحاكاة المصغرة يوم الثلاثاء.</td>
+              </tr>
+              <tr>
+                <td><strong>المسؤول (<bdi dir="ltr">RACI</bdi>)</strong></td>
+                <td>أخصائي الجودة (<bdi dir="ltr">A/R</bdi>) ورئيس القسم (<bdi dir="ltr">R</bdi>).</td>
+                <td>المقيّم (<bdi dir="ltr">R</bdi>) واعتماد وحدة الجودة (<bdi dir="ltr">A/R</bdi>).</td>
+                <td>رئيس القسم أو الميسّر (<bdi dir="ltr">R</bdi>)، ورئيس المرحلة لتوفير الوقت (<bdi dir="ltr">A</bdi>).</td>
+                <td>مدقّق مستقل / رئيس قسم نظير (<bdi dir="ltr">A/R</bdi>) — يُحظر على الكوتش الإغلاق.</td>
+              </tr>
+              <tr>
+                <td><strong>قاعدة الحوكمة والأمان</strong></td>
+                <td>ممنوع منح صفر؛ شاهد إلزامي للدرجات 4 و 2 و 1.</td>
+                <td>اكتمال ≥ 95%؛ إلغاء الزيارة عند ≥ 3 استبعادات بلا ضرر.</td>
+                <td>مؤشر الأمان النفسي في تأمل <bdi dir="ltr">O</bdi>؛ سرية تامة تحت <bdi dir="ltr">Safe Harbor</bdi>.</td>
+                <td>إغلاق مشروط بتحقق المستوى ≥ 3 وتوقيع ثلاثي، وقياس سرعة الاسترداد.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 5.2 QA Field Checklist + Bilingual Glossary -->
+      <div class="split-grid-wide">
+        <div class="panel">
+          <div class="panel-title">
+            <span>قائمة المراجعة السريعة للمقيّم المعاير (<bdi dir="ltr">QA Field Checklist</bdi>)</span>
+            <span class="stamp-tag is-positive tabular-num" id="checklist-progress-badge">0 / 12 مكتمل</span>
+          </div>
+          <div class="role-filter-row" role="group" aria-label="تصفية قائمة المراجعة حسب المرحلة">
+            <button type="button" class="btn btn-ghost" data-phase="all" aria-pressed="true" onclick="filterChecklist('all')">جميع المراحل</button>
+            <button type="button" class="btn btn-ghost" data-phase="pre" aria-pressed="false" onclick="filterChecklist('pre')">قبل الزيارة</button>
+            <button type="button" class="btn btn-ghost" data-phase="during" aria-pressed="false" onclick="filterChecklist('during')">أثناء الحصة</button>
+            <button type="button" class="btn btn-ghost" data-phase="24h" aria-pressed="false" onclick="filterChecklist('24h')">خلال 24 ساعة</button>
+            <button type="button" class="btn btn-ghost" data-phase="close" aria-pressed="false" onclick="filterChecklist('close')">المتابعة والإغلاق</button>
+            <button type="button" class="btn btn-ghost" id="btn-reset-checklist" onclick="resetChecklist(this)">إعادة ضبط القائمة</button>
+          </div>
+          <div class="bar-meter-track"><div class="bar-meter-fill" id="checklist-bar" style="width: 0%"></div></div>
+          <div id="qa-checklist-container" class="wizard-options"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <span>قاموس الحوكمة الموحد (<bdi dir="ltr">Bilingual Glossary</bdi>)</span>
+            <span class="stamp-tag">مرجع سريع</span>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="glossary-filter">تصفية المصطلحات</label>
+            <input type="search" id="glossary-filter" class="input-control" placeholder="ابحث عن مصطلح بالعربية أو الإنجليزية…" oninput="renderGlossary(this.value)">
+          </div>
+          <div id="glossary-container" class="wizard-options"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>
+        <strong><bdi dir="ltr">Brilliance Language School</bdi> — <bdi dir="ltr">Quality Assurance &amp; Professional Assessment Unit</bdi></strong>
+        <p>المصادر المرجعية: الدليل المرجعي لحوكمة الأداء المعايرة (2026–2027) — Brilliance Academy، استمارة الملاحظة الصفية (v4)، بروتوكول الحوكمة المعايرة (v2.0)، ونموذج تقييم الإمكانات والمرونة الإدراكية (PAR — المرحلة الثانية).</p>
+      </div>
+      <div>
+        <span class="stamp-tag is-navy">ميثاق الملاذ الآمن • قانون 151 لسنة 2020</span>
+      </div>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =====================================================================
+       DATA LAYER (100% Grounded in Brilliance Academy Sources)
+       ===================================================================== */
+    const NOISE_SCENARIOS = [
+      {
+        id: `sc-postbreak`,
+        tag: `توقيت الحصة (Track 1)`,
+        badgeClass: `is-navy`,
+        cardClass: ``,
+        title: `حصة مباشرة بعد الفسحة أو التربية الرياضية`,
+        context: `يدخل الطلاب الصف بحالة حركية مرتفعة، مما يستهلك أول دقيقتين في التهدئة وإعادة التمركز الذهني.`,
+        action: `توثيق خيار (بعد الفسحة/التربية الرياضية) في سجل السياق، وتقييم مدى تطبيق المعلم لروتين التهدئة الصامت دون خصم ظالم من بندي الجاهزية أو إدارة الوقت.`,
+        roles: [`teacher`, `hod`, `qa`]
+      },
+      {
+        id: `sc-tech-alt`,
+        tag: `بديل ناجح (C/C لبند 6 فقط)`,
+        badgeClass: `is-positive`,
+        cardClass: `is-isolated`,
+        title: `انقطاع الإنترنت 12 دقيقة مع تفعيل بديل تدريسي ناجح`,
+        context: `توقف العرض التفاعلي في حصة علوم، فانتقل المعلم فوراً إلى بطاقات مفاهيم مطبوعة وشرح خطوات المهمة عبر ICQs بفعالية.`,
+        action: `يُرمّز بند التكنولوجيا (6) بـ C/C مع مصادقة الجودة خلال 24 ساعة، بينما يحصل المعلم على تقدير مرتفع (3 أو 4) في التعليمات وإدارة الصف والمرونة!`,
+        roles: [`teacher`, `hod`, `qa`]
+      },
+      {
+        id: `sc-absence`,
+        tag: `غياب طلابي > 40% (C/C)`,
+        badgeClass: `is-warning`,
+        cardClass: `is-isolated`,
+        title: `حضور 55% فقط من طلاب الفصل (غياب > 40%)`,
+        context: `أثر الغياب المرتفع على إمكانية تنفيذ مجموعات العمل التعاوني المعتمدة على توزيع الأدوار الكاملة.`,
+        action: `تسجيل نسبة الحضور الفعلي في المسار الأول؛ يُستبعد البند المتأثر بـ C/C (لا يُحسب صفراً) ولا يُفتح بسببه أي مسار كوتشينج عقابي.`,
+        roles: [`hod`, `qa`]
+      },
+      {
+        id: `sc-maintenance`,
+        tag: `≥ 3 استبعادات (إعادة جدولة)`,
+        badgeClass: `is-error`,
+        cardClass: `is-reschedule`,
+        title: `ضوضاء صيانة خارجية مفاجئة 15 دقيقة عطّلت 4 بنود`,
+        context: `تعذّر سماع التفاعل الصوتي والنقاشات الثنائية والتغذية الراجعة واستخدام اللغة بسبب أعمال صيانة خارجية.`,
+        action: `لأن عدد البنود المستبعدة بلغ 4 (≥ 3 بنود)، تُلغى صلاحية الزيارة إحصائياً فوراً وتُعاد جدولتها في موعد آخر دون أي أثر سلبي في سجل المعلم.`,
+        roles: [`teacher`, `hod`, `qa`]
+      },
+      {
+        id: `sc-mini-visit`,
+        tag: `شريحة 15 دقيقة (N/O)`,
+        badgeClass: `is-navy`,
+        cardClass: ``,
+        title: `زيارة مصغرة في بداية الحصة (تمهيد ومراجعة)`,
+        context: `ركزت الـ 15 دقيقة على التهيئة وتفعيل المعرفة السابقة ولم يصل الدرس بعد إلى مرحلة الغلق أو التقييم الختامي المستقل.`,
+        action: `يُرمّز بند التغذية الراجعة أو الأنشطة غير الظاهرة بـ N/O مع ذكر الشريحة الملاحظة، وتُستكمل بقية الكفاءات في جولة مصغرة لاحقة.`,
+        roles: [`hod`, `qa`]
+      },
+      {
+        id: `sc-arabic-msa`,
+        tag: `تخصيص المادة (البند 13)`,
+        badgeClass: `is-positive`,
+        cardClass: `is-isolated`,
+        title: `حصة لغة عربية أو تربية إسلامية vs حصة رياضيات بالعربية`,
+        context: `يختلف تطبيق بند «استخدام اللغة المنشودة» باختلاف المادة حتى لا يضيع حقه أو يُظلم المعلم بمقياس أجنبي.`,
+        action: `في الرياضيات الوطنية يُضبط تلقائياً على N/A أو N/O، بينما في العربية والإسلامية يُقيَّم التزام المعلم بالفصحى وسلامة الصياغة العلمية.`,
+        roles: [`teacher`, `qa`]
+      }
+    ];
+
+    const RUBRIC_ITEMS = [
+      {
+        id: 1, domain: `d1`, domainName: `المجال 1: التخطيط والعرض`,
+        en: `Teacher's Preparedness`, ar: `1. الجاهزية المهنية للمعلم`,
+        levels: {
+          4: `تجهيز استباقي كامل لخطة الدرس والوسائل والأدوات قبل دخول الطلاب، مع بداية فورية منظمة واستثمار كل دقيقة تعليمية.`,
+          3: `الخطة والمواد والأدوات جاهزة ومنظمة مع انطلاق سلس للحصة خلال الدقائق الأولى دون ارتباك.`,
+          2: `تأخر ملحوظ وفقدان أكثر من 3 دقائق في بداية الحصة بسبب تجهيز أدوات أو ملفات كان يمكن إعدادها مسبقاً (دون وجود عائق C/C).`,
+          1: `غياب واضح للتحضير أو الأدوات الأساسية، مما يؤدي لفقدان السيطرة على انطلاقة الحصة وتشتت الطلاب.`
+        }
+      },
+      {
+        id: 2, domain: `d1`, domainName: `المجال 1: التخطيط والعرض`,
+        en: `Aims and Objectives`, ar: `2. أهداف الدرس`,
+        levels: {
+          4: `أهداف واضحة وقابلة للقياس ومرتبطة بمستوى المرحلة، يشاركها المعلم مع الطلاب ويربط بها كل مرحلة انتقالية ويقيس تحققها ختامياً.`,
+          3: `يشارك أهدافاً واضحة ومناسبة للمرحلة ومتسقة مع خطة الدرس، ويشير إليها أثناء الشرح والتطبيق.`,
+          2: `الأهداف غامضة أو تُكتب على السبورة شكلياً دون توظيف فعلي أو ربطها بأنشطة الطلاب أثناء الحصة.`,
+          1: `عدم عرض أو توضيح أهداف التعلم، مما يجعل النشاط الصفي يبدو عشوائياً وغير موجه لنتائج محددة.`
+        }
+      },
+      {
+        id: 3, domain: `d1`, domainName: `المجال 1: التخطيط والعرض`,
+        en: `Materials and Resources`, ar: `3. المواد والوسائل التعليمية`,
+        levels: {
+          4: `وسائل متنوعة ومحفزة ومُفصّلة لمراعاة الفروق الفردية، تدعم بناء المفهوم وتسرّع استقلالية المتعلم.`,
+          3: `مواد ووسائل مناسبة ومنظمة وتخدم أهداف الدرس بفاعلية وتصل لجميع الطلاب دون عوائق.`,
+          2: `اعتماد مفرط على الكتاب المدرسي وحده أو استخدام وسائل محدودة لا تعالج تفاوت مستويات الطلاب.`,
+          1: `وسائل غير مناسبة للمرحلة أو غير متاحة للطلاب أو تتسبب في إرباك سير النشاط الصفي.`
+        }
+      },
+      {
+        id: 4, domain: `d1`, domainName: `المجال 1: التخطيط والعرض`,
+        en: `Lesson Presentation`, ar: `4. عرض الدرس`,
+        levels: {
+          4: `عرض منطقي متدرج يربط المفاهيم بسياق واقعي، مع سقالات تعلم واضحة وأمثلة نمذجة تقود الطلاب للاكتشاف الفعلي.`,
+          3: `عرض منظم وواضح المفاهيم، يتدرج من البسيط إلى المركب مع أمثلة شارحة مناسبة لمستوى الصف.`,
+          2: `عرض نظري سريع أو تلقيني طويل دون تدرج كافٍ أو ربط بالمعرفة السابقة لدى الطلاب.`,
+          1: `عرض مشوش أو يحتوي على أخطاء مفاهيمية غير مصححة أو قفز غير مبرر بين الأفكار.`
+        }
+      },
+      {
+        id: 5, domain: `d1`, domainName: `المجال 1: التخطيط والعرض`,
+        en: `Checking Understanding`, ar: `5. التحقق من الفهم`,
+        levels: {
+          4: `تحقق متعدد وموزع عبر مراحل الحصة يجمع أدلة فهم من جميع الطلاب (أمثلة CCQs دقيقة، سبورات مصغرة) مع تعديل فوري لمسار الشرح عند رصد أي فجوة.`,
+          3: `طرح أسئلة تحقق موجهة تشمل 5 طلاب مختلفين على الأقل (بمن فيهم غير المتطوعين) للتأكد من رسوخ المفهوم قبل الانتقال للتطبيق.`,
+          2: `الاكتفاء بأسئلة تأكيدية عامة مثل «هل فهمتم؟» أو قبول إجابات أقل من 5 متطوعين مبادرين فقط.`,
+          1: `الانتقال بين مراحل الدرس دون أي تحقق فعلي من الفهم رغم وجود مؤشرات تعثر واضحة لدى الطلاب.`
+        }
+      },
+      {
+        id: 6, domain: `d2`, domainName: `المجال 2: الإدارة والتنفيذ`,
+        en: `Use of Technology`, ar: `6. استخدام التكنولوجيا`,
+        levels: {
+          4: `توظيف رقمي هادف (وفق SAMR/TPACK) ينتج فيه الطلاب المعرفة أو يتفاعلون مع محاكاة تعزز الفهم العميق، لا لمجرد العرض.`,
+          3: `استخدام مستقر وفاعل للتقنية المتاحة (السبورة التفاعلية/المنصة) بما يخدم وضوح العرض وتفاعل الحصة.`,
+          2: `استخدام شكلي روتيني يقتصر على قراءة شرائح نصية ثابتة، أو إغفال التقنية المتاحة دون سبب سياقي.`,
+          1: `سوء استخدام تقني يشتت الانتباه أو يعطل الحصة بسبب غياب الإعداد (ويُسجّل C/C إذا كان العطل خارجياً وموثقاً).`
+        }
+      },
+      {
+        id: 7, domain: `d2`, domainName: `المجال 2: الإدارة والتنفيذ`,
+        en: `Classroom Activities`, ar: `7. الأنشطة الصفية`,
+        levels: {
+          4: `أنشطة متنوعة وتشاركية تضع الطالب في مركز التعلم وتراعي التمايز بين المستويات وتنتج مخرجات تعلم موثقة.`,
+          3: `أنشطة صفية منظمة ومرتبطة بأهداف الدرس تتيح للطلاب ممارسة المهارة المستهدفة بوضوح.`,
+          2: `أنشطة روتينية فردية محدودة الأثر أو تقتصر على النسخ والترديد دون تحدٍ معرفي حقيقي.`,
+          1: `غياب الأنشطة التطبيقية للطلاب طوال الحصة أو تنفيذ نشاط غير مرتبط بالهدف التعليمي.`
+        }
+      },
+      {
+        id: 8, domain: `d2`, domainName: `المجال 2: الإدارة والتنفيذ`,
+        en: `Movement & Positioning`, ar: `8. حركة المعلم داخل الصف`,
+        levels: {
+          4: `حركة هادفة ومنتظمة تغطي 3 مناطق صفية على الأقل لمتابعة عمل الطلاب وتقديم توجيه صامت مبكر بالقرب الجسدي دون إيقاف الشرح.`,
+          3: `حركة متوازنة داخل الصف ومراقبة واضحة لمعظم المجموعات والطلاب أثناء التطبيق الفردي والجماعي.`,
+          2: `تمركز شبه ثابت أمام السبورة أو المكتب مع ترك مناطق صفية كاملة دون متابعة أو تواصل بصري.`,
+          1: `جمود تام في مكان واحد أو حركة عشوائية تربك الصف وتغفل عن سلوكيات التشتت الواضحة.`
+        }
+      },
+      {
+        id: 9, domain: `d2`, domainName: `المجال 2: الإدارة والتنفيذ`,
+        en: `Interaction & Response`, ar: `9. الاستجابة والتفاعل`,
+        levels: {
+          4: `توزيع عادل للمشاركة يشمل مستويات مختلفة وغير المتطوعين، مع تطبيق زمن انتظار (≥ 3 ثوانٍ مرتين على الأقل) وتحفيز الحوار بين الأقران.`,
+          3: `تفاعل إيجابي متوازن يستجيب لإجابات الطلاب ويوزع الفرص على شريحة جيدة من الصف دون احتكار.`,
+          2: `هيمنة زمن كلام المعلم (TTT مرتفع) أو قبول الإجابات الجماعية العشوائية الفورية دون منح زمن تفكير.`,
+          1: `تفاعل أحادي الاتجاه تماماً أو تجاهل واضح لمحاولات مشاركة الطلاب أو تهميش غير المتطوعين.`
+        }
+      },
+      {
+        id: 10, domain: `d2`, domainName: `المجال 2: الإدارة والتنفيذ`,
+        en: `Proficiency of Instructions`, ar: `10. فاعلية التعليمات`,
+        levels: {
+          4: `يدرج تعليمات المهمة بإيجاز وخطوات متسلسلة، يقدم نموذجاً عملياً واضحاً ومعايير إنجاز، ويتحقق عبر ICQs قبل توزيع الأدوات ليبدأ الطلاب فوراً دون إعادة شرح.`,
+          3: `التعليمات واضحة ومنظمة في مجملها مع نموذج أو تحقق جزئي (ICQs)، وتحتاج فقط لتوضيحات مختصرة عند البدء دون تعطيل المهمة.`,
+          2: `التعليمات مطولة أو غير واضحة أو تُعطى أثناء تشتت الطلاب أو انشغالهم بالأدوات، مما يسبب إرباكاً وإعادة شرح متكررة.`,
+          1: `متطلبات المهمة غير واضحة أو تُوزَّع الأدوات دون إرشادات منظمة، مما يؤدي لارتباك واضح وفقدان التركيز.`
+        }
+      },
+      {
+        id: 11, domain: `d2`, domainName: `المجال 2: الإدارة والتنفيذ`,
+        en: `Time Management`, ar: `11. إدارة الوقت`,
+        levels: {
+          4: `إيقاع ديناميكي منضبط ضمن الأزمنة المخططة لكل مرحلة، مع إشارات زمنية واضحة وانتقالات سلسة تحفظ الوقت الكامل لتطبيق الطلاب والغلق.`,
+          3: `تخصيص وقت كافٍ للمراحل الأساسية مع تفاوت طفيف، وإدارة انتقالات تُمكّن الطلاب من إتمام المهام قبل نهاية الحصة.`,
+          2: `تجاوز الوقت المخطط بإطالة الشرح المباشر، مما يؤدي لتأخر الانتقالات واختصار أو استعجال مرحلة تطبيق الطلاب.`,
+          1: `عمل دون التزام بالأزمنة المحددة أو هيكل الحصة، مما يترك مراحل أساسية أو التطبيق دون تنفيذ (ويُسجّل C/C عند تعديل الجدول رسمياً).`
+        }
+      },
+      {
+        id: 12, domain: `d2`, domainName: `المجال 2: الإدارة والتنفيذ`,
+        en: `Classroom Management`, ar: `12. إدارة الصف`,
+        levels: {
+          4: `التقاط مبكر لمؤشرات التشتت وإعادة التوجيه الهادئة بالقرب الجسدي أو الإيماءة الصامتة (Silent Routines) دون إيقاف مسار التعلم.`,
+          3: `روتين صفي مستقر وقواعد واضحة يلتزم بها الطلاب، مع معالجة هادئة ومنصفة للمقاطعات البسيطة.`,
+          2: `تذبذب في تطبيق الروتين الصفي، وجود مناطق غير مراقبة، أو اللجوء لتوجيه توبيخي متكرر بصوت مرتفع يقطع الشرح.`,
+          1: `فوضى صفية متكررة أو ردود فعل انفعالية متوترة تفقد الحصة أمانها وانسيابيتها التعليمية.`
+        }
+      },
+      {
+        id: 13, domain: `d3`, domainName: `المجال 3: التواصل والتغذية الراجعة`,
+        en: `Use of Target Language`, ar: `13. استخدام اللغة المنشودة`,
+        levels: {
+          4: `التزام بنسبة ≥ 90% باللغة المستهدفة (أو الفصحى السليمة في العربية والإسلامية) بمستوى دقيق وميسّر يشجع الطلاب على الإنتاج اللغوي السليم.`,
+          3: `توظيف اللغة المستهدفة (أو الفصحى) بنسبة 70%–89% بوضوح ودقة تدعم استيعاب المرحلة دون أخطاء مؤثرة.`,
+          2: `انخفاض التوظيف إلى 40%–69% أو إفراط غير مبرر في العامية/الترجمة الفورية يعيق انغماس الطلاب.`,
+          1: `أقل من 40% أو أخطاء لغوية متكررة ومؤثرة في النطق أو الصياغة (تُطبّق قاعدة التخصيص التلقائي N/A أو N/O للمواد غير اللغوية).`
+        }
+      },
+      {
+        id: 14, domain: `d3`, domainName: `المجال 3: التواصل والتغذية الراجعة`,
+        en: `Non-Verbal Communication`, ar: `14. التواصل غير اللفظي`,
+        levels: {
+          4: `توظيف واعٍ ومتسق للتواصل البصري، الإيماءات الموضحة للمعنى، نبرة الصوت المتنوعة، والمسافة الشخصية الداعمة للأمان النفسي.`,
+          3: `تواصل بصري جيد، وقفة واثقة، وإيماءات مناسبة تدعم وضوح الرسالة التعليمية وتشد انتباه الصف.`,
+          2: `تواصل بصري محدود أو نبرة صوت رتيبة أو إشارات متوترة تقلل من تفاعل الطلاب وحيوية الحصة.`,
+          1: `لغة جسد منغلقة أو حادة أو تجاهل تام للتواصل البصري مما يخلق فجوة نفسية داخل الصف.`
+        }
+      },
+      {
+        id: 15, domain: `d3`, domainName: `المجال 3: التواصل والتغذية الراجعة`,
+        en: `Communication with Students`, ar: `15. التواصل مع الطلاب`,
+        levels: {
+          4: `بيئة أمان نفسي رفيعة؛ يستمع بإنصات عميق، يثمن المحاولات، ويحفز الفضول واحترام الآراء المتنوعة بلغة داعمة.`,
+          3: `علاقة مهنية محترمة ودافئة، لغة واضحة ومشجعة، واستجابة لائقة لاستفسارات الطلاب ومشاركاتهم.`,
+          2: `تواصل جاف أو متسرع يركز على إنجاز المحتوى الإداري مع استجابة فاترة لمشاعر الطلاب أو صعوباتهم.`,
+          1: `أسلوب متعالٍ أو ساخر أو محبط يثبط مشاركة الطلاب ويضر ببيئة الأمان النفسي.`
+        }
+      },
+      {
+        id: 16, domain: `d3`, domainName: `المجال 3: التواصل والتغذية الراجعة`,
+        en: `Feedback`, ar: `16. التغذية الراجعة`,
+        levels: {
+          4: `تفكيك بنّاء للأخطاء (مثل تحليل خطأ مجهول المصدر) مع تلميحات إجرائية مربوطة بمعايير النجاح تقود الطالب لتصحيح ذاته.`,
+          3: `تفسير هادئ ومحترم للخطأ وتصحيحه بوضوح، مع تعزيز فوري ومحدد لجهد الطالب وتقدمه.`,
+          2: `الاكتفاء بثناء عام غير موجه («أحسنت / Good job») دون بيان سبب التميز أو كيفية التحسين، أو تجاوز الخطأ سريعاً.`,
+          1: `تصحيح جاف أو توبيخي أو ترك أخطاء جوهرية شائعة تتكرر دون أي تدخل تصحيحي.`
+        }
+      }
+    ];
+
+    const PAR_DIMENSIONS = [
+      {
+        id: `A1`,
+        ar: `A1. المرونة الذهنية وتوليف المناهج`,
+        en: `Mental Agility: Curricular Synthesis`,
+        levels: {
+          4: `يربط المفاهيم بعمق عبر التخصصات، يبتكر حلولاً للتمايز، ويكوّن تعديلاً فورياً لخطة الدرس عند تعثر استيعاب الطلاب.`,
+          3: `ينفذ المنهج وأدوات التمايز باستقرار، ويتعامل بإيجابية مع التعديلات التنظيمية والمناهج المعتمدة.`,
+          2: `يلتزم بنمط تدريسي تقليدي، ويرتبك عند حدوث تعديلات طارئة أو تفاوت مستويات الطلاب داخل الصف.`,
+          1: `جمود تدريسي تام؛ يقتصر على التلقين المباشر ويرفض تكييف أساليبه رغم وضوح الفجوات المعرفية.`
+        },
+        badExample: `«المعلم ذكي ومبدع في تحضير الدروس ويحب تطوير مادته العلمية باستمرار.» (انطباع عام بلا شاهد).`,
+        goodExample: `«عند رصد تعثر 6 طلاب في حل معادلتين (11/12)، صاغ المعلم فوراً تمثيلاً بصرياً بميزان الكفتين خلال دقيقتين وأضاف بطاقة تدرّج بديلة، فارتفعت إجابات التحقق الصحيحة من 50% إلى 85%.» (شاهد سلوكي للمستوى 4).`
+      },
+      {
+        id: `A2`,
+        ar: `A2. المرونة الاجتماعية وتقبّل التوجيهات`,
+        en: `People Agility: Feedback Absorption`,
+        levels: {
+          4: `يتقبل الملاحظات التحليلية بانفتاح، يطبق التعديل السلوكي المستهدف فوراً (خلال < 7 أيام)، ويشارك خبراته مع زملائه طوعاً.`,
+          3: `يتقبل التوجيهات بروح مهنية، يثبّت السلوك المستهدف خلال 2–3 أسابيع، ويتعاون بانضباط مع القسم.`,
+          2: `تطبيق شكلي ومتردد للتوجيهات يتلاشى بغياب المتابعة، ويحتاج لتذكير مستمر لتنفيذ خطة الممارسة.`,
+          1: `ممانعة دفاعية، يرفض خطة الممارسة (O-E-A-P)، ويُلقي اللوم الحصري على العوامل الخارجية أو الطلاب.`
+        },
+        badExample: `«معلم متعاون ومؤدب في الاجتماعات ويسمع كلام رئيس القسم.» (وصف شخصي غير إجرائي).`,
+        goodExample: `«عقب جلسة O-E-A-P يوم الأحد حول تقليص TTT، سجّل المعلم 3 أسئلة ICQs في تحضيره وطبّقها في الحصة الثالثة بعد 48 ساعة، كما رفع نموذج البطاقات على مجلد القسم المشترك.» (شاهد سلوكي للمستوى 4).`
+      },
+      {
+        id: `A3`,
+        ar: `A3. مرونة التغيير والتجريب البيداغوجي`,
+        en: `Change Agility: Adaptive Experimentation`,
+        levels: {
+          4: `يبادر ذاتياً باختبار استراتيجيات وأدوات حديثة قائمة على الأدلة لمعالجة فجوات الصف، ويقود نشر الممارسات الناجحة.`,
+          3: `يتبنى الأدوات والمناهج المعتمدة بفاعلية عند توفر نموذج تطبيقي واضح من القسم أو وحدة التدريب.`,
+          2: `يتجنب التجريب والمخاطرة التربوية ويقتصر على الحد الأدنى الإداري المفروض دون دمج حقيقي في التعلم.`,
+          1: `يرفض استخدام الأدوات المعتمدة ويصف الأساليب الحديثة بمضيعة الوقت ويعرقل المبادرات التطويرية.`
+        },
+        badExample: `«لا يحب التكنولوجيا ولا يشارك في أنشطة التطوير بالمدرسة.» (حكم سلبي غير موثق).`,
+        goodExample: `«خلال 4 أسابيع من إطلاق أداة السبورات المصغرة الرقمية، اقتصر استخدامه على فتح الشريحة الترحيبية فقط في 3 زيارات، ولم يفعّل أي نشاط تفاعلي رغم استلام دليل التطبيق والنمذجة.» (شاهد سلوكي للمستوى 2).`
+      },
+      {
+        id: `A4`,
+        ar: `A4. مرونة الأداء وسرعة تدارك الفجوات`,
+        en: `Results Agility: Rapid Recovery Velocity`,
+        levels: {
+          4: `يحوّل فجوات الأداء إلى خطة علاجية ناجحة خلال أقل من أسبوعين بأثر صفي موثق عبر التحقق المستقل.`,
+          3: `يعالج فجوات الأداء وفق الجدول الزمني المعتمد ويحافظ على استقرار مخرجات التعلم عند معيار المستوى 3.`,
+          2: `بطء ملحوظ في التعافي بعد التعثر، ويكرر نفس المعالجة دون تعديل رغم تكرار الملاحظات.`,
+          1: `عجز مستمر عن تصحيح مسار الحصة أو معالجة الفجوات رغم توفر دعم الكوتشينج والمحاكاة المصغرة.`
+        },
+        badExample: `«أداؤه يتحسن ببطء لكنه مجتهد ويحاول.» (تقييم عائم دون زمن أو أثر).`,
+        goodExample: `«بعد رصد مستوى 2 في البند (5: التحقق من الفهم) بتاريخ 10/14، اجتاز محاكاة الثلاثاء وحقق مستوى 3 موثقاً من المدقّق المستقل خلال 9 أيام دراسية عبر فحص 6 طلاب غير متطوعين.» (شاهد سلوكي للمستوى 4).`
+      }
+    ];
+
+    const NINEBOX_CELLS = [
+      // Top Row: Y = High (L4)
+      {
+        id: 7, row: 0, col: 0, tier: `mid`,
+        ar: `لغز مهني`, en: `Enigma`,
+        coords: `X: منخفض (L1–L2) × Y: مرتفع (L4)`,
+        behavior: `معلم يمتلك مرونة ذهنية عالية وسرعة استيعاب للتوجيهات، لكن أداءه الصفي الفعلي لا يعكس قدراته (فجوة تنفيذية أو معوقات تنظيمية/صفية).`,
+        pathway: `سباق كوتشينج تشخيصي (Coaching Sprint) لتحديد الأسباب الجذرية (سياقية، توزيع أنصبة، أو تحول مهارة التخطيط لتنفيذ صفي) قبل أي حكم إداري.`,
+        example: `معلم علوم يبتكر عروضاً تفاعلية رائعة ويستوعب الملاحظات فوراً، لكنه يفقد إدارة الوقت وإدارة الصف في الحصص العملية؛ يركّز سباق الكوتشينج على روتين توزيع الأدوات و ICQs خلال 3 أسابيع.`
+      },
+      {
+        id: 8, row: 0, col: 1, tier: `high`,
+        ar: `نجم صاعد`, en: `Rising Talent`,
+        coords: `X: متوسط (L3) × Y: مرتفع (L4)`,
+        behavior: `يلبي المعيار المؤسسي باستقرار (المستوى 3) ويُظهر قابلية استثنائية للتعلم والتجريب وسرعة استرداد عالية عند تلقي التغذية الراجعة.`,
+        pathway: `تثبيت المهارات عبر جرعات تطوير مصغرة (Micro-PD) وتكليفات تطويرية موجهة لبلوغ الإتقان الكامل (المستوى 4) وتجهيزه لمسارات التميز.`,
+        example: `معلمة لغة إنجليزية حديثة التعيين تحقق مستوى 3 ثابتاً، وتطبق أي تعديل مقترح في أقل من أسبوع؛ تُكلَّف بتطوير بنك أسئلة CCQs للصف وتُشرك في مجموعات Micro-PD للوصول للمستوى 4.`
+      },
+      {
+        id: 9, row: 0, col: 2, tier: `high`,
+        ar: `قائد مستقبلي`, en: `Star Leader`,
+        coords: `X: مرتفع (L4) × Y: مرتفع (L4)`,
+        behavior: `أداء صفي نموذجي مستقر (L4) يقترن بمرونة قيادية وتجريبية عالية وقدرة مثبتة على نشر الممارسات الفعالة وقيادة الأقران.`,
+        pathway: `صف الإحلال القيادي الثاني، قيادة المشاريع الاستراتيجية بين الأقسام، والنمذجة المرجعية في جلسات الثلاثاء والمراجعة المعايرة.`,
+        example: `معلم أول رياضيات يدمج التعلم النشط والتمايز بمستوى 4 موثق، ويقود ورش المحاكاة المصغرة لرفع كفاءة 4 زملاء بالقسم؛ يُرشَّح لمشروع الإشراف التطويري.`
+      },
+      // Middle Row: Y = Med (L3)
+      {
+        id: 4, row: 1, col: 0, tier: `risk`,
+        ar: `علامة استفهام`, en: `Question Mark`,
+        coords: `X: منخفض (L1–L2) × Y: متوسط (L3)`,
+        behavior: `أداء صفي دون المعيار في عدة كفاءات أساسية مع تقبل مهني معتدل للتوجيه، لكنه يحتاج لإطار دعم محكم ومؤطر زمنياً.`,
+        pathway: `خطة تطوير منظمة لمدة 60 يوماً عبر دورة O-E-A-P ومحاكاة الثلاثاء مع متابعة دقيقة وتقييم مدى الاستجابة عند المدقّق المستقل.`,
+        example: `معلم دراسات يتقبل النقد بهدوء لكنه يكرر أسلوب الإلقاء مع أسئلة «هل فهمتم؟»؛ يُدرج في خطة 60 يوماً مركزة على كفاءتي التحقق من الفهم وإدارة الوقت.`
+      },
+      {
+        id: 5, row: 1, col: 1, tier: `mid`,
+        ar: `عمود فقري`, en: `Core Backbone`,
+        coords: `X: متوسط (L3) × Y: متوسط (L3)`,
+        behavior: `الركيزة المستقرة للمدرسة: يحقق المعيار المؤسسي المطلوب (L3) بثبات ويتجاوب مهنياً مع التحديثات ضمن إطار عمله المنظم.`,
+        pathway: `الحفاظ على الاستمرارية المؤسسية والتطوير المستمر المستقر داخل القسم دون ضغط إداري غير مبرر، مع تشجيع تعميق التخصص.`,
+        example: `معلمة لغة عربية بخبرة 8 سنوات تنفذ الحصص بانتظام ومستوى 3 ثابت وتلتزم بالتحديثات عند توافر دليل واضح؛ تُحفظ استقراريتها وتُدعم بتحديثات تخصصية دورية.`
+      },
+      {
+        id: 6, row: 1, col: 2, tier: `high`,
+        ar: `خبير تخصصي`, en: `Master Specialist`,
+        coords: `X: مرتفع (L4) × Y: متوسط (L3)`,
+        behavior: `إتقان تدريسي رفيع داخل الفصل (L4) مع تفضيل الاستقرار التخصصي والتركيز على جودة الصف أكثر من الأدوار الإدارية القيادية.`,
+        pathway: `مسار مزدوج للتدريب النظير (Peer Coaching) والنمذجة العملية في جلسات الثلاثاء في تخصصه دون إثقاله بأعباء إدارية غير مرغوبة.`,
+        example: `معلم فيزياء خبير يحصل على مستوى 4 باستمرار في تبسيط المفاهيم وإدارة المختبر، لكنه يفضل التدريس على الإدارة؛ يُستثمر كمرجع نمذجة للأقران (Peer Coach).`
+      },
+      // Bottom Row: Y = Low (L1–L2)
+      {
+        id: 1, row: 2, col: 0, tier: `risk`,
+        ar: `خطر حرج`, en: `Critical Risk`,
+        coords: `X: منخفض (L1–L2) × Y: منخفض (L1–L2)`,
+        behavior: `فجوات جوهرية متكررة في الأداء الصفي (L1–L2) مصحوبة بممانعة دفاعية أو غياب أثر التوجيه وضعف الاسترداد رغم تكرار الدعم.`,
+        pathway: `دعم O-E-A-P مكثف وبوابة سياسة الموارد البشرية المستقلة (استُبدل مصطلح PIP العقابي التزاماً بميثاق Safe Harbor وتحت إشراف التحقق المستقل).`,
+        example: `معلم استمرت لديه فجوات مستوى 1 في إدارة الصف والتعليمات عبر زيارات متعددة مؤكدة من مقيّم ثانٍ مع رفض خطط الممارسة؛ يُفعّل المسار المكثف وبوابة السياسة المعتمدة بعد اليوم الـ 90.`
+      },
+      {
+        id: 2, row: 2, col: 1, tier: `risk`,
+        ar: `غير متسق`, en: `Inconsistent`,
+        coords: `X: متوسط (L3) × Y: منخفض (L1–L2)`,
+        behavior: `يحقق المستوى المطلوب (L3) في الزيارات الروتينية لكنه يتردد في تبني الأدوات الجديدة أو يعتمد على الممارسة الشكلية عند غياب المتابعة.`,
+        pathway: `ضبط الحدود التشغيلية والمتابعة المنتظمة عبر جولات مصغرة غير معلنة لضمان ثبات الممارسة عند معيار المستوى 3.`,
+        example: `معلم حاسب يقدم حصة جيدة عند التذكير المسبق لكنه يتخلى عن أنشطة التحقق من الفهم في الحصص الاعتيادية؛ يُضبط جدول متابعته بجولات دورية قصيرة ومؤشرات وضوح محددة.`
+      },
+      {
+        id: 3, row: 2, col: 2, tier: `mid`,
+        ar: `متمكن مستقر`, en: `Experienced Solid`,
+        coords: `X: مرتفع (L4) × Y: منخفض (L1–L2)`,
+        behavior: `يمتلك مهارة تدريسية قوية ومثبتة داخل صفه (L4) بأسلوبه المتمرس، لكنه يقاوم تغيير روتينه أو استخدام أدوات تجريبية مستحدثة.`,
+        pathway: `الحفاظ الصارم على معايير التميز الصفي والاستفادة من خبرته التدريسية في نطاق تخصصه مع تيسير تدريجي للتحديثات الضرورية.`,
+        example: `معلمة رياضيات قديرة تحقق نتائج ممتازة مع طلابها بأسلوب كلاسيكي محكم (L4) لكنها تتحفظ على الأدوات التفاعلية الرقمية؛ يُحافظ على تميزها الصفي مع إدخال أداة واحدة ميسرة فصلياً.`
+      }
+    ];
+
+    const QA_CHECKLIST_ITEMS = [
+      { id: `chk1`, phase: `pre`, phaseLabel: `قبل الزيارة`, text: `التحقق من اعتماد المعايرة الفردية للمقيّم (معامل كابا الموزون κw ≥ 0.75).`, role: `qa` },
+      { id: `chk2`, phase: `pre`, phaseLabel: `قبل الزيارة`, text: `مراجعة جدول الحصة وتوقيتها في Track 1 (صباحية / بعد الفسحة / أخيرة) وتأكيد الموازنة.`, role: `qa` },
+      { id: `chk3`, phase: `pre`, phaseLabel: `قبل الزيارة`, text: `الالتزام بالترميز المستعار (مثل SCI-01 إلى SCI-10) في المرحلة التجريبية المظلية لحماية الهوية.`, role: `qa` },
+      { id: `chk4`, phase: `during`, phaseLabel: `أثناء الحصة`, text: `تدوين الشواهد السلوكية الوصفية بدقة وحياد (ما فعله المعلم وأثره على المتعلمين) دون تعميمات.`, role: `all` },
+      { id: `chk5`, phase: `during`, phaseLabel: `أثناء الحصة`, text: `توثيق أي عائق بيئي أو تقني بالدقائق (C/C) أو عدم توفر فرصة المرحلة (N/O) دون منح صفر مطلقاً.`, role: `all` },
+      { id: `chk6`, phase: `during`, phaseLabel: `أثناء الحصة`, text: `التحقق من استيفاء ≥ 8 كفاءات مقيّمة عبر المجالات الثلاثة وعدم بلوغ ≥ 3 استبعادات (وإلا تُعاد الجدولة).`, role: `qa` },
+      { id: `chk7`, phase: `24h`, phaseLabel: `خلال 24 ساعة`, text: `رفع واعتماد رموز العوائق السياقية (C/C) في بوابة الجودة خلال 24 ساعة من انتهاء الزيارة.`, role: `qa` },
+      { id: `chk8`, phase: `24h`, phaseLabel: `خلال 24 ساعة`, text: `إتاحة الشواهد السلوكية للمعلم إلكترونياً قبل موعد جلسة الكوتشينج (O-E-A-P) بـ 24 ساعة على الأقل.`, role: `hod` },
+      { id: `chk9`, phase: `24h`, phaseLabel: `خلال 24 ساعة`, text: `عند رصد مستوى 1 (فجوة جوهرية): طلب تحقق مقيّم ثانٍ مستقل خلال 5 أيام عمل قبل فتح الدعم الرسمي.`, role: `qa` },
+      { id: `chk10`, phase: `close`, phaseLabel: `المتابعة والإغلاق`, text: `احترام قفل الفصل التام بين الميسّر (الكوتش) والمدقّق المستقل عند إغلاق تذكرة الدعم.`, role: `hod` },
+      { id: `chk11`, phase: `close`, phaseLabel: `المتابعة والإغلاق`, text: `عدم إغلاق أي تذكرة إلا بتحقق مستقل لبلوغ المستوى 3 فأكثر وتوقيع ثلاثي موثق.`, role: `qa` },
+      { id: `chk12`, phase: `close`, phaseLabel: `المتابعة والإغلاق`, text: `حماية سرية السجلات التطويرية وعدم ربطها بأي إجراء مالي أو إداري التزاماً بـ Safe Harbor والقانون 151/2020.`, role: `all` }
+    ];
+
+    const GLOSSARY_TERMS = [
+      { en: `Noise Buffer (Track 1)`, ar: `مرشح عزل الضوضاء البيئية والسياقية`, desc: `فصل العوامل الخارجية والتقنية والتوقيت عن قياس مهارة المعلم الحقيقية.` },
+      { en: `Not Observed (N/O)`, ar: `غير مُلاحَظ`, desc: `بند لم تتوفر له فرصة ظهور في شريحة الزيارة؛ يُستبعد من المقام ولا يُحسب صفراً.` },
+      { en: `Contextual Constraint (C/C)`, ar: `عائق سياقي موثق`, desc: `ظرف خارجي معتمد من الجودة خلال 24 ساعة حال دون تنفيذ المهارة؛ يُستبعد بلا جزاء.` },
+      { en: `BARS (1–4 Scale)`, ar: `مقياس التقدير المربوط سلوكياً`, desc: `مقياس رباعي يربط الدرجات بشواهد سلوكية صفية قابلة للمشاهدة لا بالانطباع.` },
+      { en: `Weighted Kappa (κw)`, ar: `معامل كابا الموزون تربيعياً`, desc: `مؤشر قياس اتفاق المقيّمين؛ يشترط 0.75 فأكثر للاعتماد المستقل.` },
+      { en: `O-E-A-P Dialogue`, ar: `نموذج الحوار التدريبي المغلق`, desc: `تأمل مفتوح (O)، مرآة أدلة (E)، مطابقة المعيار (A)، وخطة ممارسة (P).` },
+      { en: `Tuesday Micro-Simulation`, ar: `المحاكاة المصغرة يوم الثلاثاء`, desc: `تدريب تطبيقي عملي مدته 20 دقيقة بالنمذجة ولعب الأدوار حسب احتياج BARS.` },
+      { en: `Coach–Verifier Separation`, ar: `فصل الميسّر عن المدقّق المستقل`, desc: `حظر إغلاق التذكرة من قبل الكوتش أو الملاحظ الأصلي، وقصره على مدقّق مستقل.` },
+      { en: `Safe Harbor Charter`, ar: `ميثاق الملاذ الآمن`, desc: `حماية السجلات التطويرية ومنع استخدامها إدارياً أو مالياً أو بأثر رجعي.` },
+      { en: `Pedagogical Recovery Velocity`, ar: `سرعة الاسترداد التربوي`, desc: `عدد الأيام الدراسية الفعلية اللازمة لانتقال المعلم إلى المستوى 3 فأكثر الموثق.` },
+      { en: `PAR (Potential & Agility)`, ar: `مؤشر الإمكانات والمرونة الإدراكية`, desc: `قياس المرونة الذهنية والتفاعلية والتغييرية وسرعة التعافي (مجمّد أثناء التجربة).` }
+    ];
+
+    /* =====================================================================
+       STATE MANAGEMENT
+       ===================================================================== */
+    let appState = {
+      activeSection: `all`,
+      roleFilter: `all`,
+      searchQuery: ``,
+      domainFilter: `all`,
+      checklistPhase: `all`,
+      selectedNineBoxId: 9,
+      obsContext: {
+        mode: `pilot`,
+        subject: `foreign`,
+        slot: `p1`,
+        attendance: 92,
+        techMins: 0
+      },
+      obsRatings: {},   // { itemId: '4'|'3'|'2'|'1'|'N/O'|'C/C'|'N/A' }
+      obsEvidence: {},  // { itemId: 'text' }
+      obsCcTags: {},    // { itemId: 'tech'|'schedule'|'absence'|'emergency' }
+      parRatings: {},   // { A1: '4'|'3'|'2'|'1'|'N/O' }
+      parEvidence: {},  // { A1: 'text' }
+      parAudit: { a1: true, a2: true, a3: true },
+      checklist: {}     // { chk1: true }
+    };
+
+    let reliabilityChartInstance = null;
+
+    /* =====================================================================
+       INITIALIZATION & PERSISTENCE (notebookAppApi)
+       ===================================================================== */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = mergeSavedState(appState, saved);
+          }
+        }
+      } catch (e) {
+        // Fallback cleanly to default initial state
+      }
+
+      syncControlsFromState();
+      renderNoiseScenarios();
+      renderRubricItems();
+      renderParDimensions();
+      renderNineBoxGrid();
+      selectNineBox(appState.selectedNineBoxId || 9, false);
+      renderChecklist();
+      renderGlossary(``);
+      initReliabilityChart();
+      updateSpearmanBrown(6);
+      recalcNoiseCalculator();
+      updateObservationSummary();
+      updateParSummary();
+      switchSection(appState.activeSection || `all`, false);
+      setRoleFilter(appState.roleFilter || `all`, false);
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    function mergeSavedState(base, saved) {
+      return {
+        activeSection: saved.activeSection || base.activeSection,
+        roleFilter: saved.roleFilter || base.roleFilter,
+        searchQuery: saved.searchQuery || ``,
+        domainFilter: saved.domainFilter || `all`,
+        checklistPhase: saved.checklistPhase || `all`,
+        selectedNineBoxId: saved.selectedNineBoxId || 9,
+        obsContext: Object.assign({}, base.obsContext, saved.obsContext || {}),
+        obsRatings: Object.assign({}, saved.obsRatings || {}),
+        obsEvidence: Object.assign({}, saved.obsEvidence || {}),
+        obsCcTags: Object.assign({}, saved.obsCcTags || {}),
+        parRatings: Object.assign({}, saved.parRatings || {}),
+        parEvidence: Object.assign({}, saved.parEvidence || {}),
+        parAudit: Object.assign({}, base.parAudit, saved.parAudit || {}),
+        checklist: Object.assign({}, saved.checklist || {})
+      };
+    }
+
+    async function saveAllState() {
+      const a1 = document.getElementById(`par-audit-1`);
+      const a2 = document.getElementById(`par-audit-2`);
+      const a3 = document.getElementById(`par-audit-3`);
+      if (a1 && a2 && a3) {
+        appState.parAudit = { a1: a1.checked, a2: a2.checked, a3: a3.checked };
+      }
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore transient host save error
+      }
+    }
+
+    function syncControlsFromState() {
+      const modeEl = document.getElementById(`obs-mode`);
+      const subjEl = document.getElementById(`obs-subject`);
+      const slotEl = document.getElementById(`obs-slot`);
+      const attEl = document.getElementById(`obs-attendance`);
+      const techEl = document.getElementById(`obs-tech-mins`);
+      if (modeEl) modeEl.value = appState.obsContext.mode || `pilot`;
+      if (subjEl) subjEl.value = appState.obsContext.subject || `foreign`;
+      if (slotEl) slotEl.value = appState.obsContext.slot || `p1`;
+      if (attEl) attEl.value = appState.obsContext.attendance ?? 92;
+      if (techEl) techEl.value = appState.obsContext.techMins ?? 0;
+
+      const a1 = document.getElementById(`par-audit-1`);
+      const a2 = document.getElementById(`par-audit-2`);
+      const a3 = document.getElementById(`par-audit-3`);
+      if (a1) a1.checked = !!appState.parAudit.a1;
+      if (a2) a2.checked = !!appState.parAudit.a2;
+      if (a3) a3.checked = !!appState.parAudit.a3;
+      updateObsContext(false);
+    }
+
+    /* =====================================================================
+       NAVIGATION, ROLE FILTER & GLOBAL SEARCH
+       ===================================================================== */
+    function switchSection(sectionId, persist = true) {
+      appState.activeSection = sectionId;
+      const tabs = document.querySelectorAll(`.nav-tab[data-section]`);
+      tabs.forEach(btn => {
+        const active = btn.dataset.section === sectionId;
+        btn.classList.toggle(`is-active`, active);
+        btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+      });
+
+      const sections = document.querySelectorAll(`.module-section[data-section-id]`);
+      sections.forEach(sec => {
+        const show = sectionId === `all` || sec.dataset.sectionId === sectionId;
+        sec.classList.toggle(`is-hidden`, !show);
+      });
+
+      if (persist) saveAllState();
+    }
+
+    function setRoleFilter(role, persist = true) {
+      appState.roleFilter = role;
+      const btns = document.querySelectorAll(`[data-role]`);
+      btns.forEach(b => {
+        b.setAttribute(`aria-pressed`, b.dataset.role === role ? `true` : `false`);
+      });
+
+      const titleEl = document.getElementById(`role-guidance-title`);
+      const textEl = document.getElementById(`role-guidance-text`);
+      const guidance = {
+        all: [`النظرة المؤسسية الشاملة`, `تجمع هذه المنظومة بين عزل الضوضاء السياقية (Track 1)، والملاحظة المعايرة (Track 2)، والحوار التدريبي المغلق (O-E-A-P)، وأفق المرحلة الثانية (PAR & 9-Box) لضمان عدالة القياس وحماية الأمان النفسي للمعلم.`],
+        teacher: [`منظور المعلم — الحماية والأمان النفسي`, `تضمن المنظومة عدم خصم درجات بسبب الأعطال أو الغياب (>40%)، وإتاحة الأدلة قبل جلسة الكوتشينج بـ 24 ساعة، وتجميد PAR و 9-Box طوال الـ 90 يوماً تحت ميثاق Safe Harbor وحق التظلم خلال 5 أيام.`],
+        hod: [`منظور رئيس القسم (HOD) — التطوير والنمذجة`, `يركز دورك على تنفيذ جلسات O-E-A-P الميدانية خلال 24 ساعة من إتاحة الأدلة، وتوفير النمذجة في محاكاة الثلاثاء المصغرة، والالتزام الصارم بعدم إغلاق تذاكر الدعم بنفسك (فصل الميسّر عن المدقّق).`],
+        qa: [`منظور أخصائي الجودة (QA) — المعايرة والتحقق`, `يركز دورك على التحقق من كابا الموزون (κw ≥ 0.75)، مصادقة رموز C/C خلال 24 ساعة، تأكيد المستوى 1 بمقيّم ثانٍ خلال 5 أيام عمل، وإدارة بوابة التحقق المستقل (Verifier Gate).`]
+      };
+      if (titleEl && textEl && guidance[role]) {
+        titleEl.textContent = guidance[role][0];
+        textEl.textContent = guidance[role][1];
+      }
+
+      renderNoiseScenarios();
+      renderChecklist();
+      if (persist) saveAllState();
+    }
+
+    function handleGlobalSearch(query) {
+      appState.searchQuery = (query || ``).trim().toLowerCase();
+      renderNoiseScenarios();
+      renderRubricItems();
+      renderParDimensions();
+      renderChecklist();
+      renderGlossary(appState.searchQuery);
+    }
+
+    /* =====================================================================
+       SECTION 1: NOISE BUFFER, SPEARMAN-BROWN, WIZARD & CALCULATOR
+       ===================================================================== */
+    function initReliabilityChart() {
+      const canvas = document.getElementById(`reliability-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const cPrimary = styles.getPropertyValue(`--data-1`).trim();
+      const cGreen = styles.getPropertyValue(`--data-3`).trim();
+      const cBrass = styles.getPropertyValue(`--data-2`).trim();
+      const cGrid = styles.getPropertyValue(`--outline-variant`).trim();
+      const cText = styles.getPropertyValue(`--on-surface-variant`).trim();
+
+      const ks = [1, 2, 3, 4, 5, 6, 7, 8];
+      const r0 = 0.35;
+      const values = ks.map(k => Number(((k * r0) / (1 + (k - 1) * r0)).toFixed(2)));
+
+      if (reliabilityChartInstance) {
+        reliabilityChartInstance.destroy();
+      }
+
+      reliabilityChartInstance = new Chart(canvas, {
+        type: `line`,
+        data: {
+          labels: ks.map(k => `${k} زيارة`),
+          datasets: [
+            {
+              label: `موثوقية القرار (Spearman-Brown)`,
+              data: values,
+              borderColor: cPrimary,
+              backgroundColor: cPrimary,
+              borderWidth: 2.5,
+              pointRadius: ks.map(k => (k === 6 ? 6 : 4)),
+              pointBackgroundColor: ks.map(k => (k === 6 ? cGreen : cPrimary)),
+              tension: 0.25
+            },
+            {
+              label: `العتبة الإحصائية المعتمدة (0.75)`,
+              data: ks.map(() => 0.75),
+              borderColor: cBrass,
+              borderDash: [6, 4],
+              borderWidth: 1.5,
+              pointRadius: 0
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: `bottom`,
+              labels: { color: cText, font: { family: `'IBM Plex Sans Arabic', sans-serif`, size: 12 } }
+            }
+          },
+          scales: {
+            y: {
+              min: 0.2,
+              max: 0.9,
+              grid: { color: cGrid },
+              ticks: { color: cText }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { color: cText }
+            }
+          }
+        }
+      });
+    }
+
+    function updateSpearmanBrown(val) {
+      const k = Number(val) || 6;
+      const r0 = 0.35;
+      const r = (k * r0) / (1 + (k - 1) * r0);
+
+      const labelEl = document.getElementById(`sb-visits-label`);
+      const valEl = document.getElementById(`sb-reliability-val`);
+      const badgeEl = document.getElementById(`sb-verdict-badge`);
+      if (labelEl) labelEl.textContent = `${k} ${k === 1 ? `زيارة` : k === 2 ? `زيارتين` : `زيارات`}`;
+      if (valEl) valEl.textContent = r.toFixed(2);
+      if (badgeEl) {
+        if (r >= 0.75) {
+          badgeEl.className = `stamp-tag is-positive`;
+          badgeEl.textContent = `مستوى إحصائي آمن ومعتمد (≥ 0.75)`;
+        } else if (r >= 0.60) {
+          badgeEl.className = `stamp-tag is-warning`;
+          badgeEl.textContent = `موثوقية متوسطة — صالحة للمتابعة والتوجيه فقط`;
+        } else {
+          badgeEl.className = `stamp-tag is-error`;
+          badgeEl.textContent = `موثوقية ضعيفة — خطورة عالية لتحيّز العينة الواحدة`;
+        }
+      }
+    }
+
+    function selectExclusionCase(code) {
+      const btns = document.querySelectorAll(`.wizard-btn[data-wizard]`);
+      btns.forEach(b => b.setAttribute(`aria-pressed`, b.dataset.wizard === code ? `true` : `false`));
+
+      const titleEl = document.getElementById(`wizard-result-title`);
+      const descEl = document.getElementById(`wizard-result-desc`);
+      const ruleEl = document.getElementById(`wizard-result-rule`);
+      const boxEl = document.getElementById(`wizard-result-box`);
+
+      const map = {
+        no: {
+          title: `الرمز المعتمد: N/O (غير مُلاحَظ — Not Observed)`,
+          desc: `يُسجّل مباشرة في البطاقة عندما لا تتضمن شريحة الـ 15 دقيقة هذه المرحلة (مثل الغلق الختامي في زيارة بداية الحصة). يُستبعد البند من البسط والمقام ولا يُحتسب صفراً، وتُستكمل ملاحظته لاحقاً.`,
+          rule: `الاعتماد: مباشر من المقيّم + مراقبة معدل الاستخدام لمنع إخفاء الضعف.`,
+          boxClass: `callout is-navy`,
+          ruleClass: `validation-hint is-ok`
+        },
+        cc: {
+          title: `الرمز المعتمد: C/C (عائق سياقي موثق — Contextual Constraint)`,
+          desc: `كفاءة كانت ستُطبق لولا عائق خارجي موثق في المسار الأول (عطل تقني ≥ 10 دقائق، غياب طلابي > 40%، تعديل جدول، أو صيانة). يُستبعد من المقام بلا جزاء ولا يُفتح بسببه كوتشينج عقابي.`,
+          rule: `الاعتماد: توثيق في Track 1 + مصادقة وحدة الجودة خلال 24 ساعة إلزامياً.`,
+          boxClass: `callout is-warning`,
+          ruleClass: `validation-hint is-ok`
+        },
+        na: {
+          title: `الرمز المعتمد: N/A (غير منطبق على طبيعة المادة — Not Applicable)`,
+          desc: `يُستخدم حصراً عندما لا يتضمن تخصص المادة المهارة إطلاقاً (مثل اللغة الأجنبية في حصة رياضيات بالعربية). يُستبعد من المقام الحسابي بالكامل ولا يُنقص من درجة المعلم.`,
+          rule: `تنبيه البند 13: مواد اللغة العربية والتربية الإسلامية تُقيَّم على الفصحى ولا تُترك N/A.`,
+          boxClass: `callout is-positive`,
+          ruleClass: `validation-hint is-ok`
+        }
+      };
+
+      const item = map[code];
+      if (item && titleEl && descEl && ruleEl && boxEl) {
+        boxEl.className = item.boxClass;
+        titleEl.textContent = item.title;
+        descEl.textContent = item.desc;
+        ruleEl.className = item.ruleClass;
+        ruleEl.textContent = item.rule;
+      }
+    }
+
+    function loadCalcPreset(type) {
+      const sets = {
+        guide: { c4: 2, c3: 4, c2: 2, c1: 0, no: 1, cc: 1, na: 0 },
+        excellent: { c4: 8, c3: 5, c2: 1, c1: 0, no: 1, cc: 1, na: 0 },
+        reschedule: { c4: 3, c3: 5, c2: 2, c1: 0, no: 2, cc: 2, na: 0 }
+      };
+      const s = sets[type];
+      if (!s) return;
+      document.getElementById(`calc-c4`).value = s.c4;
+      document.getElementById(`calc-c3`).value = s.c3;
+      document.getElementById(`calc-c2`).value = s.c2;
+      document.getElementById(`calc-c1`).value = s.c1;
+      document.getElementById(`calc-no`).value = s.no;
+      document.getElementById(`calc-cc`).value = s.cc;
+      document.getElementById(`calc-na`).value = s.na;
+      recalcNoiseCalculator();
+    }
+
+    function recalcNoiseCalculator() {
+      const c4 = Math.max(0, Number(document.getElementById(`calc-c4`)?.value || 0));
+      const c3 = Math.max(0, Number(document.getElementById(`calc-c3`)?.value || 0));
+      const c2 = Math.max(0, Number(document.getElementById(`calc-c2`)?.value || 0));
+      const c1 = Math.max(0, Number(document.getElementById(`calc-c1`)?.value || 0));
+      const no = Math.max(0, Number(document.getElementById(`calc-no`)?.value || 0));
+      const cc = Math.max(0, Number(document.getElementById(`calc-cc`)?.value || 0));
+      const na = Math.max(0, Number(document.getElementById(`calc-na`)?.value || 0));
+
+      const ratedCount = c4 + c3 + c2 + c1;
+      const sumScore = (c4 * 4) + (c3 * 3) + (c2 * 2) + (c1 * 1);
+      const excludedCount = no + cc + na;
+      const totalItems = ratedCount + excludedCount;
+
+      const fairPct = ratedCount > 0 ? (sumScore / (ratedCount * 4)) * 100 : 0;
+      const fairAvg = ratedCount > 0 ? (sumScore / ratedCount) : 0;
+      const zeroPct = totalItems > 0 ? (sumScore / (totalItems * 4)) * 100 : 0;
+      const diffPct = fairPct - zeroPct;
+
+      const pctEl = document.getElementById(`calc-fair-pct`);
+      const avgEl = document.getElementById(`calc-fair-avg`);
+      const barEl = document.getElementById(`calc-fair-bar`);
+      const traceEl = document.getElementById(`calc-formula-trace`);
+      const zeroEl = document.getElementById(`calc-zero-pct`);
+      const diffEl = document.getElementById(`calc-diff-pts`);
+      const zeroBar = document.getElementById(`calc-zero-bar`);
+      const validTag = document.getElementById(`calc-validity-tag`);
+      const alertEl = document.getElementById(`calc-quorum-alert`);
+
+      if (pctEl) pctEl.textContent = ratedCount > 0 ? `${fairPct.toFixed(1)}%` : `—`;
+      if (avgEl) avgEl.textContent = ratedCount > 0 ? fairAvg.toFixed(2) : `—`;
+      if (barEl) barEl.style.width = `${Math.min(100, fairPct)}%`;
+      if (traceEl) traceEl.textContent = ratedCount > 0
+        ? `الحساب: ${sumScore} نقطة ÷ (${ratedCount} بنود × 4 = ${ratedCount * 4}) × 100 = ${fairPct.toFixed(1)}%`
+        : `أدخل بنداً مقيماً واحداً على الأقل للاحتساب.`;
+      if (zeroEl) zeroEl.textContent = totalItems > 0 ? `${zeroPct.toFixed(1)}%` : `—`;
+      if (diffEl) diffEl.textContent = `+${diffPct.toFixed(1)}%`;
+      if (zeroBar) zeroBar.style.width = `${Math.min(100, zeroPct)}%`;
+
+      const visitExcl = no + cc;
+      if (validTag && alertEl) {
+        if (visitExcl >= 3) {
+          validTag.className = `stamp-tag is-error`;
+          validTag.textContent = `تُلغى وتُعاد جدولتها (≥ 3 استبعادات)`;
+          alertEl.textContent = `بلغت استبعادات الحصة (N/O + C/C) ${visitExcl} بنود؛ تُلغى صلاحية الزيارة إحصائياً وتُعاد جدولتها بلا أي أثر سلبي على المعلم.`;
+        } else if (ratedCount < 8) {
+          validTag.className = `stamp-tag is-warning`;
+          validTag.textContent = `نصاب غير مكتمل (< 8 كفاءات)`;
+          alertEl.textContent = `تم تقييم ${ratedCount} كفاءات فقط؛ يُشترط تقييم 8 كفاءات على الأقل لاعتماد صلاحية الزيارة.`;
+        } else {
+          validTag.className = `stamp-tag is-positive`;
+          validTag.textContent = `زيارة صالحة إحصائياً`;
+          alertEl.textContent = `تم استيفاء نصاب الزيارة (${ratedCount} كفاءات مقيّمة و ${visitExcl} استبعادات N/O+C/C ضمن الحد الآمن).`;
+        }
+      }
+    }
+
+    function renderNoiseScenarios() {
+      const container = document.getElementById(`noise-scenarios-grid`);
+      if (!container) return;
+      const q = appState.searchQuery;
+      const role = appState.roleFilter;
+
+      const filtered = NOISE_SCENARIOS.filter(s => {
+        const matchRole = role === `all` || s.roles.includes(role);
+        const matchSearch = !q || `${s.title} ${s.context} ${s.action} ${s.tag}`.toLowerCase().includes(q);
+        return matchRole && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="callout">لا توجد سيناريوهات ميدانية مطابقة لعبارة البحث الحالية.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(s => `
+        <article class="scenario-card ${s.cardClass}">
+          <div class="figure-label">
+            <span>${s.title}</span>
+            <span class="stamp-tag ${s.badgeClass}">${s.tag}</span>
+          </div>
+          <p><strong>الموقف الصفي:</strong> ${s.context}</p>
+          <p><strong>المعالجة الحوكمية:</strong> ${s.action}</p>
+        </article>
+      `).join(``);
+    }
+
+    /* =====================================================================
+       SECTION 2: 16-ITEM OBSERVATION FORM & RUBRIC
+       ===================================================================== */
+    function updateObsContext(persist = true) {
+      const modeEl = document.getElementById(`obs-mode`);
+      const subjEl = document.getElementById(`obs-subject`);
+      const slotEl = document.getElementById(`obs-slot`);
+      const attEl = document.getElementById(`obs-attendance`);
+      const techEl = document.getElementById(`obs-tech-mins`);
+
+      appState.obsContext = {
+        mode: modeEl ? modeEl.value : `pilot`,
+        subject: subjEl ? subjEl.value : `foreign`,
+        slot: slotEl ? slotEl.value : `p1`,
+        attendance: attEl ? Number(attEl.value) : 92,
+        techMins: techEl ? Number(techEl.value) : 0
+      };
+
+      const badgeEl = document.getElementById(`obs-mode-badge`);
+      if (badgeEl) {
+        if (appState.obsContext.mode === `pilot`) {
+          badgeEl.className = `stamp-tag is-navy`;
+          badgeEl.textContent = `زيارة تجريبية (Pilot) — موجهة للتدريب والجودة فقط`;
+        } else {
+          badgeEl.className = `stamp-tag is-warning`;
+          badgeEl.textContent = `تقييم رسمي (Formal PAR) — بعد بوابة اليوم الـ 90`;
+        }
+      }
+
+      const alertBox = document.getElementById(`obs-context-alert`);
+      if (alertBox) {
+        const flags = [];
+        if (appState.obsContext.attendance < 60) {
+          flags.push(`غياب طلابي مرتفع (الحضور ${appState.obsContext.attendance}% أي غياب > 40%) — يُفعّل C/C للأنشطة التفاعلية المتأثرة.`);
+        }
+        if (appState.obsContext.techMins >= 10) {
+          flags.push(`عطل تقني/ضوضاء لمدة ${appState.obsContext.techMins} دقيقة (≥ 10 دقائق) — يُفعّل C/C لبند التكنولوجيا أو البنود المتضررة.`);
+        }
+        if (appState.obsContext.slot === `postbreak`) {
+          flags.push(`حصة بعد الفسحة/التربية الرياضية — يُراعى وقت التهدئة الانتقالي ضمن سجل السياق.`);
+        }
+        if (flags.length > 0) {
+          alertBox.style.display = `grid`;
+          alertBox.innerHTML = `<strong>تنبيه مرشح الضوضاء (Track 1):</strong> ${flags.join(` | `)}`;
+        } else {
+          alertBox.style.display = `none`;
+        }
+      }
+
+      if (persist) saveAllState();
+    }
+
+    function handleSubjectChange(subject) {
+      appState.obsContext.subject = subject;
+      if (subject === `nonlang` && !appState.obsRatings[13]) {
+        appState.obsRatings[13] = `N/A`;
+      } else if (subject !== `nonlang` && appState.obsRatings[13] === `N/A`) {
+        delete appState.obsRatings[13];
+      }
+      updateObsContext(false);
+      renderRubricItems();
+      updateObservationSummary();
+      saveAllState();
+    }
+
+    function filterRubricDomain(domain) {
+      appState.domainFilter = domain;
+      document.querySelectorAll(`[data-domain]`).forEach(btn => {
+        btn.setAttribute(`aria-pressed`, btn.dataset.domain === domain ? `true` : `false`);
+      });
+      renderRubricItems();
+      saveAllState();
+    }
+
+    function setItemRating(itemId, rating) {
+      if (appState.obsRatings[itemId] === rating) {
+        delete appState.obsRatings[itemId];
+      } else {
+        appState.obsRatings[itemId] = rating;
+      }
+      renderRubricItems();
+      updateObservationSummary();
+      saveAllState();
+    }
+
+    function updateItemEvidence(itemId, text) {
+      appState.obsEvidence[itemId] = text;
+      const hintEl = document.getElementById(`ev-hint-${itemId}`);
+      const rating = appState.obsRatings[itemId];
+      if (hintEl) {
+        const needsEv = [`4`, `2`, `1`].includes(rating);
+        if (needsEv && text.trim().length < 15) {
+          hintEl.className = `validation-hint is-error`;
+          hintEl.textContent = `إلزامي للدرجة (${rating}): اكتب شاهداً سلوكياً لا يقل عن 15 حرفاً (المتبقي: ${15 - text.trim().length}).`;
+        } else if (needsEv) {
+          hintEl.className = `validation-hint is-ok`;
+          hintEl.textContent = `تم استيفاء الشاهد السلوكي الإلزامي (${text.trim().length} حرفاً).`;
+        } else {
+          hintEl.className = `validation-hint`;
+          hintEl.textContent = `توثيق اختياري للمستوى 3 أو الاستبعادات.`;
+        }
+      }
+      updateObservationSummary();
+      saveAllState();
+    }
+
+    function updateItemCcTag(itemId, tag) {
+      appState.obsCcTags[itemId] = tag;
+      updateObservationSummary();
+      saveAllState();
+    }
+
+    function renderRubricItems() {
+      const container = document.getElementById(`rubric-items-container`);
+      if (!container) return;
+
+      const q = appState.searchQuery;
+      const dom = appState.domainFilter;
+      const subj = appState.obsContext.subject;
+
+      const items = RUBRIC_ITEMS.filter(it => {
+        const matchDom = dom === `all` || it.domain === dom;
+        const textBlob = `${it.ar} ${it.en} ${it.domainName} ${it.levels[4]} ${it.levels[3]} ${it.levels[2]} ${it.levels[1]}`.toLowerCase();
+        const matchSearch = !q || textBlob.includes(q);
+        return matchDom && matchSearch;
+      });
+
+      if (items.length === 0) {
+        container.innerHTML = `<div class="callout">لا توجد بنود مطابقة لفلتر البحث أو المجال الحالي.</div>`;
+        return;
+      }
+
+      const opts = [`4`, `3`, `2`, `1`, `N/O`, `C/C`, `N/A`];
+
+      container.innerHTML = items.map(it => {
+        const sel = appState.obsRatings[it.id] || ``;
+        const ev = appState.obsEvidence[it.id] || ``;
+        const ccTag = appState.obsCcTags[it.id] || ``;
+        const needsEv = [`4`, `2`, `1`].includes(sel);
+        const evMissing = needsEv && ev.trim().length < 15;
+
+        let cardStateClass = ``;
+        if (sel === `4`) cardStateClass = `is-rated-4`;
+        else if (sel === `3`) cardStateClass = `is-rated-3`;
+        else if (sel === `2`) cardStateClass = `is-rated-2`;
+        else if (sel === `1`) cardStateClass = `is-rated-1`;
+        else if ([`N/O`, `C/C`, `N/A`].includes(sel)) cardStateClass = `is-excluded`;
+
+        const subjectNote = it.id === 13
+          ? (subj === `arabic`
+              ? `<span class="stamp-tag is-positive">تخصيص تلقائي: يُقيَّم التزام المعلم بالفصحى وسلامة اللغة</span>`
+              : subj === `nonlang`
+                ? `<span class="stamp-tag is-navy">تخصيص تلقائي: مادة غير أجنبية (يُوصى بـ N/A أو N/O)</span>`
+                : `<span class="stamp-tag">نسبة اللغة المستهدفة: ≥90% (4) • 70–89% (3) • 40–69% (2) • &lt;40% (1)</span>`)
+          : ``;
+
+        return `
+          <article class="item-card ${cardStateClass}" id="item-card-${it.id}">
+            <div class="item-header">
+              <div class="item-title-block">
+                <span class="item-domain-label">${it.domainName}</span>
+                <h3 class="item-title">${it.ar} — <bdi dir="ltr">${it.en}</bdi></h3>
+                ${subjectNote}
+              </div>
+              <div class="rating-btn-group" role="group" aria-label="تقدير ${it.ar}">
+                ${opts.map(opt => {
+                  let cls = ``;
+                  if (sel === opt) {
+                    if ([`4`, `3`, `2`, `1`].includes(opt)) cls = `is-selected-${opt}`;
+                    else cls = `is-selected-ex`;
+                  }
+                  return `<button type="button" class="rate-btn ${cls}" aria-pressed="${sel === opt ? `true` : `false`}" onclick="setItemRating(${it.id}, '${opt}')">${opt}</button>`;
+                }).join(``)}
+              </div>
+            </div>
+
+            <div class="rubric-levels-grid">
+              ${[4, 3, 2, 1].map(lvl => {
+                const titles = { 4: `4 — متميز`, 3: `3 — كفء (خط الأساس)`, 2: `2 — يحتاج للتحسين`, 1: `1 — غير مرضٍ` };
+                const active = sel === String(lvl);
+                return `
+                  <button type="button" class="rubric-cell ${active ? `is-active` : ``}" onclick="setItemRating(${it.id}, '${lvl}')">
+                    <div class="rubric-cell-head">
+                      <span>${titles[lvl]}</span>
+                    </div>
+                    <div class="rubric-cell-desc">${it.levels[lvl]}</div>
+                  </button>
+                `;
+              }).join(``)}
+            </div>
+
+            ${sel === `C/C` ? `
+              <div class="field-group">
+                <label class="field-label" for="cc-tag-${it.id}">نوع الظرف السياقي المقيّد (مطلوب لاعتماد C/C خلال 24 ساعة)</label>
+                <select id="cc-tag-${it.id}" class="select-control" onchange="updateItemCcTag(${it.id}, this.value)">
+                  <option value="">— اختر نوع العائق الموثق —</option>
+                  <option value="tech" ${ccTag === `tech` ? `selected` : ``}>عطل تقني / انقطاع إنترنت / كهرباء (≥ 10 دقائق)</option>
+                  <option value="absence" ${ccTag === `absence` ? `selected` : ``}>غياب طلابي مرتفع (&gt; 40%)</option>
+                  <option value="schedule" ${ccTag === `schedule` ? `selected` : ``}>تعديل رسمي للجدول أو اختصار الحصة</option>
+                  <option value="emergency" ${ccTag === `emergency` ? `selected` : ``}>ضوضاء صيانة خارجية أو ظرف صحي طارئ</option>
+                </select>
+              </div>
+            ` : ``}
+
+            <div class="evidence-row">
+              <label class="field-label" for="ev-input-${it.id}">
+                <span>الشاهد السلوكي المرصود (ماذا فعل المعلم وما أثره على المتعلمين؟)</span>
+                ${needsEv ? `<span class="stamp-tag is-warning">إلزامي للدرجة ${sel}</span>` : ``}
+              </label>
+              <textarea id="ev-input-${it.id}" class="textarea-control" placeholder="اكتب وصفاً سلوكياً محدداً قابل للمشاهدة داخل الصف…" oninput="updateItemEvidence(${it.id}, this.value)">${escapeHtml(ev)}</textarea>
+              <div id="ev-hint-${it.id}" class="validation-hint ${evMissing ? `is-error` : needsEv ? `is-ok` : ``}">
+                ${evMissing
+                  ? `إلزامي للدرجة (${sel}): اكتب شاهداً سلوكياً لا يقل عن 15 حرفاً (المتبقي: ${15 - ev.trim().length}).`
+                  : needsEv
+                    ? `تم استيفاء الشاهد السلوكي الإلزامي (${ev.trim().length} حرفاً).`
+                    : `توثيق اختياري للمستوى 3 أو الاستبعادات.`}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function updateObservationSummary() {
+      let ratedCount = 0;
+      let sumScore = 0;
+      let noCount = 0;
+      let ccCount = 0;
+      let naCount = 0;
+      let missingEv = 0;
+      let missingCcTag = 0;
+
+      const domains = {
+        d1: { label: `المجال 1 (1–5)`, sum: 0, count: 0 },
+        d2: { label: `المجال 2 (6–12)`, sum: 0, count: 0 },
+        d3: { label: `المجال 3 (13–16)`, sum: 0, count: 0 }
+      };
+
+      RUBRIC_ITEMS.forEach(it => {
+        const val = appState.obsRatings[it.id];
+        if (!val) return;
+        if ([`4`, `3`, `2`, `1`].includes(val)) {
+          const num = Number(val);
+          ratedCount++;
+          sumScore += num;
+          domains[it.domain].sum += num;
+          domains[it.domain].count++;
+          const ev = (appState.obsEvidence[it.id] || ``).trim();
+          if ([4, 2, 1].includes(num) && ev.length < 15) missingEv++;
+        } else if (val === `N/O`) {
+          noCount++;
+        } else if (val === `C/C`) {
+          ccCount++;
+          if (!appState.obsCcTags[it.id]) missingCcTag++;
+        } else if (val === `N/A`) {
+          naCount++;
+        }
+      });
+
+      const exclTotal = noCount + ccCount + naCount;
+      const visitExclNoCc = noCount + ccCount;
+      const avg = ratedCount > 0 ? (sumScore / ratedCount) : 0;
+      const pct = ratedCount > 0 ? (sumScore / (ratedCount * 4)) * 100 : 0;
+
+      const ratedEl = document.getElementById(`obs-sum-rated`);
+      const exclEl = document.getElementById(`obs-sum-excluded`);
+      const avgEl = document.getElementById(`obs-sum-avg`);
+      const pctEl = document.getElementById(`obs-sum-pct`);
+      const evEl = document.getElementById(`obs-sum-evidence`);
+
+      if (ratedEl) ratedEl.textContent = `${ratedCount} / 16`;
+      if (exclEl) exclEl.textContent = `${exclTotal} (${noCount} N/O • ${ccCount} C/C • ${naCount} N/A)`;
+      if (avgEl) avgEl.textContent = ratedCount > 0 ? avg.toFixed(2) : `—`;
+      if (pctEl) pctEl.textContent = ratedCount > 0 ? `${pct.toFixed(1)}%` : `—`;
+      if (evEl) {
+        const issues = missingEv + missingCcTag;
+        evEl.textContent = issues > 0 ? `${issues} نواقص توثيق` : `مكتمل`;
+        evEl.style.color = issues > 0 ? `var(--error)` : `var(--secondary)`;
+      }
+
+      const domContainer = document.getElementById(`obs-domain-breakdown`);
+      if (domContainer) {
+        domContainer.innerHTML = Object.values(domains).map(d => {
+          const dAvg = d.count > 0 ? (d.sum / d.count).toFixed(2) : `—`;
+          return `<span class="stamp-tag is-navy">${d.label}: ${d.count > 0 ? `${dAvg} (${d.count} بنود)` : `غير مقيم`}</span>`;
+        }).join(``);
+      }
+
+      const quorumBanner = document.getElementById(`obs-quorum-banner`);
+      const allDomainsCovered = domains.d1.count > 0 && domains.d2.count > 0 && domains.d3.count > 0;
+      if (quorumBanner) {
+        if (visitExclNoCc >= 3) {
+          quorumBanner.className = `callout is-error`;
+          quorumBanner.innerHTML = `<strong>تنبيه حوكمة تلقائي — تجاوز حد الاستبعادات (${visitExclNoCc} بنود N/O+C/C):</strong> تُلغى صلاحية هذه الزيارة إحصائياً (الحد الأقصى 2)، وتُعاد جدولتها في موعد آخر دون أي أثر سلبي في سجل المعلم.`;
+        } else if (ratedCount === 0) {
+          quorumBanner.className = `callout is-navy`;
+          quorumBanner.innerHTML = `<strong>جاهز للرصد الميداني:</strong> اختر تقديرات البنود (1–4 أو N/O / C/C / N/A) لمتابعة النصاب والمتوسط السلوكي مباشرة.`;
+        } else if (ratedCount < 8 || !allDomainsCovered) {
+          quorumBanner.className = `callout is-warning`;
+          quorumBanner.innerHTML = `<strong>نصاب الزيارة غير مكتمل بعد:</strong> قيّمت ${ratedCount} كفاءات؛ يُشترط تقييم <strong>8 كفاءات على الأقل موزعة عبر المجالات الثلاثة</strong> لاعتماد الزيارة.`;
+        } else if (missingEv > 0 || missingCcTag > 0) {
+          quorumBanner.className = `callout is-warning`;
+          quorumBanner.innerHTML = `<strong>تحقق إداري معلق:</strong> يوجد ${missingEv} بنود بدرجة (4 أو 2 أو 1) بدون شاهد سلوكي مكتمل، و ${missingCcTag} بنود C/C بدون تحديد نوع العائق.`;
+        } else {
+          quorumBanner.className = `callout is-positive`;
+          quorumBanner.innerHTML = `<strong>زيارة صالحة ومستوفية للحوكمة:</strong> تم تقييم ${ratedCount} كفاءات عبر المجالات الثلاثة بنسبة <strong>${pct.toFixed(1)}%</strong> (${avg.toFixed(2)} من 4) مع استبعاد ${exclTotal} بنود دون أصفار.`;
+        }
+      }
+
+      // Sync Top KPI cards
+      const kpiBar = document.getElementById(`kpi-bar-score`);
+      const kpiBarSub = document.getElementById(`kpi-bar-sub`);
+      const kpiCounts = document.getElementById(`kpi-counts`);
+      const kpiCountsSub = document.getElementById(`kpi-counts-sub`);
+      const kpiValid = document.getElementById(`kpi-validity-badge`);
+
+      if (kpiBar) kpiBar.textContent = ratedCount > 0 ? `${avg.toFixed(2)} (${pct.toFixed(0)}%)` : `—`;
+      if (kpiBarSub) {
+        kpiBarSub.textContent = ratedCount > 0
+          ? (avg >= 3.5 ? `أداء نموذجي مرتفع (L4)` : avg >= 2.75 ? `أداء كفء يلبي المعيار (L3)` : `يحتاج دعماً موثقاً (L1–L2)`)
+          : `اختر التقديرات في القسم (2) للاحتساب الفوري`;
+      }
+      if (kpiCounts) kpiCounts.textContent = `${ratedCount} مقيّم • ${exclTotal} مستبعد`;
+      if (kpiCountsSub) kpiCountsSub.textContent = `N/O: ${noCount} | C/C: ${ccCount} | N/A: ${naCount}`;
+      if (kpiValid) {
+        if (visitExclNoCc >= 3) {
+          kpiValid.className = `stamp-tag is-error`;
+          kpiValid.textContent = `تُعاد الجدولة (≥3)`;
+        } else if (ratedCount >= 8 && allDomainsCovered) {
+          kpiValid.className = `stamp-tag is-positive`;
+          kpiValid.textContent = `نصاب صالح`;
+        } else {
+          kpiValid.className = `stamp-tag`;
+          kpiValid.textContent = ratedCount === 0 ? `في الانتظار` : `نصاب ناقص`;
+        }
+      }
+
+      updateNineBoxLocator();
+    }
+
+    function loadSampleObservation() {
+      appState.obsContext = { mode: `pilot`, subject: `foreign`, slot: `postbreak`, attendance: 88, techMins: 12 };
+      appState.obsRatings = {
+        1: `4`, 2: `3`, 3: `3`, 4: `3`, 5: `4`,
+        6: `C/C`, 7: `3`, 8: `4`, 9: `2`, 10: `4`,
+        11: `3`, 12: `4`, 13: `3`, 14: `3`, 15: `4`, 16: `N/O`
+      };
+      appState.obsCcTags = { 6: `tech` };
+      appState.obsEvidence = {
+        1: `استقبل المعلم الصف بعد الفسحة بتهيئة الأدوات مسبقاً وبدأ المهمة خلال دقيقة واحدة.`,
+        5: `نفذ المعلم 3 جولات تحقق شاملة باستخدام السبورات المصغرة وعدّل شرح الكسور فوراً لمجموعة متعثرة.`,
+        8: `تحرك المعلم بهدوء عبر 4 مناطق صفية ووجّه طالبين بالإيماءة الصامتة دون إيقاف الشرح.`,
+        9: `طغى زمن كلام المعلم وتقبل إجابات متطوعين فورية دون منح زمن انتظار 3 ثوانٍ.`,
+        10: `عرض نموذجاً محلولاً وطبّق أسئلة ICQs على خطوتين قبل توزيع الأوراق فبدأ الجميع فوراً.`,
+        12: `حافظ على روتين صامت منضبط وعالج تشتتاً جانبياً بالاقتراب الهادئ.`,
+        15: `ثمن محاولة طالب متردد بلغة داعمة عززت مشاركة بقية الصف.`
+      };
+      syncControlsFromState();
+      renderRubricItems();
+      updateObservationSummary();
+      saveAllState();
+    }
+
+    function resetObservationForm(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `اضغط مرة أخرى لتأكيد التفريغ`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `تفريغ الاستمارة`;
+      }
+      appState.obsRatings = {};
+      appState.obsEvidence = {};
+      appState.obsCcTags = {};
+      renderRubricItems();
+      updateObservationSummary();
+      saveAllState();
+    }
+
+    function exportObservationSummary() {
+      const lines = [`Item,Arabic,Rating,CC_Tag,Evidence`];
+      RUBRIC_ITEMS.forEach(it => {
+        const r = appState.obsRatings[it.id] || ``;
+        const t = appState.obsCcTags[it.id] || ``;
+        const e = (appState.obsEvidence[it.id] || ``).replace(/"/g, `""`);
+        lines.push(`${it.id},"${it.ar}","${r}","${t}","${e}"`);
+      });
+      const csv = `\uFEFF` + lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `brilliance_observation_2026_2027.csv`
+        });
+      }
+    }
+
+    /* =====================================================================
+       SECTION 3: PAR POTENTIAL & LEARNING AGILITY
+       ===================================================================== */
+    function setParRating(dimId, val) {
+      if (appState.parRatings[dimId] === val) {
+        delete appState.parRatings[dimId];
+      } else {
+        appState.parRatings[dimId] = val;
+      }
+      renderParDimensions();
+      updateParSummary();
+      saveAllState();
+    }
+
+    function updateParEvidence(dimId, text) {
+      appState.parEvidence[dimId] = text;
+      updateParSummary();
+      saveAllState();
+    }
+
+    function renderParDimensions() {
+      const container = document.getElementById(`par-dimensions-container`);
+      if (!container) return;
+      const q = appState.searchQuery;
+
+      const dims = PAR_DIMENSIONS.filter(d => {
+        if (!q) return true;
+        const blob = `${d.ar} ${d.en} ${d.levels[4]} ${d.levels[3]} ${d.levels[2]} ${d.levels[1]} ${d.goodExample} ${d.badExample}`.toLowerCase();
+        return blob.includes(q);
+      });
+
+      if (dims.length === 0) {
+        container.innerHTML = `<div class="callout">لا توجد أبعاد PAR مطابقة للبحث الحالي.</div>`;
+        return;
+      }
+
+      const opts = [`4`, `3`, `2`, `1`, `N/O`];
+      container.innerHTML = dims.map(d => {
+        const sel = appState.parRatings[d.id] || ``;
+        const ev = appState.parEvidence[d.id] || ``;
+        const needsEv = [`4`, `2`, `1`].includes(sel);
+        const missing = needsEv && ev.trim().length < 15;
+
+        return `
+          <article class="par-card">
+            <div class="item-header">
+              <div class="item-title-block">
+                <span class="item-domain-label"><bdi dir="ltr">${d.en}</bdi></span>
+                <h3 class="item-title">${d.ar}</h3>
+              </div>
+              <div class="rating-btn-group" role="group" aria-label="تقدير ${d.ar}">
+                ${opts.map(opt => {
+                  let cls = ``;
+                  if (sel === opt) {
+                    cls = opt === `N/O` ? `is-selected-ex` : `is-selected-${opt}`;
+                  }
+                  return `<button type="button" class="rate-btn ${cls}" aria-pressed="${sel === opt ? `true` : `false`}" onclick="setParRating('${d.id}', '${opt}')">${opt}</button>`;
+                }).join(``)}
+              </div>
+            </div>
+
+            <div class="rubric-levels-grid">
+              ${[4, 3, 2, 1].map(lvl => {
+                const labels = { 4: `4 — متميز`, 3: `3 — يلبي المعيار`, 2: `2 — قيد التطوير`, 1: `1 — فجوة جوهرية` };
+                const active = sel === String(lvl);
+                return `
+                  <button type="button" class="rubric-cell ${active ? `is-active` : ``}" onclick="setParRating('${d.id}', '${lvl}')">
+                    <div class="rubric-cell-head"><span>${labels[lvl]}</span></div>
+                    <div class="rubric-cell-desc">${d.levels[lvl]}</div>
+                  </button>
+                `;
+              }).join(``)}
+            </div>
+
+            <div class="example-compare-grid">
+              <div class="example-box is-bad">
+                <span class="field-label">صياغة انطباعية مرفوضة حوكمياً</span>
+                <p>${d.badExample}</p>
+              </div>
+              <div class="example-box is-good">
+                <span class="field-label">شاهد سلوكي ملاحظ ومقبول (مثال من الميدان)</span>
+                <p>${d.goodExample}</p>
+              </div>
+            </div>
+
+            <div class="evidence-row">
+              <label class="field-label" for="par-ev-${d.id}">
+                <span>سجل الشاهد السلوكي الموثق لبُعد ${d.id} (قاعدة: السلوك الواحد يبرر بُعداً واحداً فقط)</span>
+                ${needsEv ? `<span class="stamp-tag is-warning">إلزامي للدرجة ${sel}</span>` : ``}
+              </label>
+              <textarea id="par-ev-${d.id}" class="textarea-control" placeholder="وثّق واقعة سلوكية مستقلة غير مكررة في الأبعاد الأخرى…" oninput="updateParEvidence('${d.id}', this.value)">${escapeHtml(ev)}</textarea>
+              <div class="validation-hint ${missing ? `is-error` : needsEv ? `is-ok` : ``}">
+                ${missing ? `إلزامي للدرجة (${sel}): اكتب شاهداً مستقلاً لا يقل عن 15 حرفاً.` : needsEv ? `تم تسجيل شاهد مستقل لبُعد ${d.id}.` : `توثيق اختياري للمستوى 3 أو N/O.`}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function updateParSummary() {
+      let sum = 0;
+      let count = 0;
+      let missingEv = 0;
+      const evTexts = [];
+      let duplicateFound = false;
+
+      PAR_DIMENSIONS.forEach(d => {
+        const val = appState.parRatings[d.id];
+        const ev = (appState.parEvidence[d.id] || ``).trim();
+        if (ev.length >= 15) {
+          const norm = ev.toLowerCase();
+          if (evTexts.includes(norm)) duplicateFound = true;
+          evTexts.push(norm);
+        }
+        if ([`4`, `3`, `2`, `1`].includes(val)) {
+          sum += Number(val);
+          count++;
+          if ([`4`, `2`, `1`].includes(val) && ev.length < 15) missingEv++;
+        }
+      });
+
+      const avg = count > 0 ? sum / count : 0;
+      const avgEl = document.getElementById(`par-summary-avg`);
+      const tierEl = document.getElementById(`par-summary-tier`);
+      const evEl = document.getElementById(`par-evidence-status`);
+      const kpiPar = document.getElementById(`kpi-par-score`);
+      const kpiParSub = document.getElementById(`kpi-par-sub`);
+
+      let tierText = `قيد التحديد`;
+      if (count > 0) {
+        if (avg >= 3.5) tierText = `إمكانات مرتفعة (L4 — مسار قيادي/إشرافي)`;
+        else if (avg >= 2.5) tierText = `نمو متوسط (L3 — تعميق التخصص)`;
+        else tierText = `نمو مقيد (L1–L2 — دعم O-E-A-P موجه)`;
+      }
+
+      if (avgEl) avgEl.textContent = count > 0 ? `${avg.toFixed(2)} / 4.00` : `—`;
+      if (tierEl) tierEl.textContent = tierText;
+      if (evEl) {
+        if (duplicateFound) {
+          evEl.className = `figure-delta is-error`;
+          evEl.textContent = `مخالفة حوكمية: لا يجوز تكرار نفس الشاهد السلوكي لأكثر من بُعد!`;
+        } else if (missingEv > 0) {
+          evEl.className = `figure-delta is-error`;
+          evEl.textContent = `يوجد ${missingEv} أبعاد بدرجة (1 أو 2 أو 4) بانتظار توثيق شاهد مستقل.`;
+        } else {
+          evEl.className = `figure-delta is-positive`;
+          evEl.textContent = count > 0 ? `قاعدة الشاهد الواحد مستوفاة.` : `تُشترط شواهد مستقلة للدرجات 1 و 2 و 4.`;
+        }
+      }
+
+      if (kpiPar) kpiPar.textContent = count > 0 ? `${avg.toFixed(2)} (${count}/4)` : `—`;
+      if (kpiParSub) kpiParSub.textContent = count > 0 ? tierText : `تُفعّل فقط بعد اعتماد بوابة اليوم الـ 90 (Day-90 Go)`;
+
+      updateNineBoxLocator();
+    }
+
+    /* =====================================================================
+       SECTION 4: CALIBRATED 9-BOX MATRIX
+       ===================================================================== */
+    function renderNineBoxGrid() {
+      const grid = document.getElementById(`ninebox-grid`);
+      if (!grid) return;
+
+      grid.innerHTML = NINEBOX_CELLS.map(cell => `
+        <button type="button" class="box-cell tier-${cell.tier}" id="nb-cell-${cell.id}" onclick="selectNineBox(${cell.id})">
+          <div class="box-cell-top">
+            <span class="box-num">${cell.id}</span>
+            <span class="box-name-en"><bdi dir="ltr">${cell.en}</bdi></span>
+          </div>
+          <div class="box-name-ar">${cell.ar}</div>
+        </button>
+      `).join(``);
+    }
+
+    function selectNineBox(id, persist = true) {
+      appState.selectedNineBoxId = id;
+      document.querySelectorAll(`.box-cell`).forEach(el => el.classList.remove(`is-selected`));
+      const target = document.getElementById(`nb-cell-${id}`);
+      if (target) target.classList.add(`is-selected`);
+
+      const cell = NINEBOX_CELLS.find(c => c.id === id);
+      if (!cell) return;
+
+      const titleEl = document.getElementById(`nb-detail-title`);
+      const coordsEl = document.getElementById(`nb-detail-coords`);
+      const behEl = document.getElementById(`nb-detail-behavior`);
+      const pathEl = document.getElementById(`nb-detail-pathway`);
+      const exEl = document.getElementById(`nb-detail-example`);
+
+      if (titleEl) titleEl.textContent = `${cell.id}. ${cell.ar} (${cell.en})`;
+      if (coordsEl) {
+        coordsEl.textContent = cell.coords;
+        coordsEl.className = `stamp-tag ${cell.tier === `high` ? `is-positive` : cell.tier === `risk` ? `is-error` : `is-warning`}`;
+      }
+      if (behEl) behEl.textContent = cell.behavior;
+      if (pathEl) pathEl.textContent = cell.pathway;
+      if (exEl) exEl.textContent = cell.example;
+
+      if (persist) saveAllState();
+    }
+
+    function getCurrentAxisLevels() {
+      let obsSum = 0, obsCount = 0;
+      RUBRIC_ITEMS.forEach(it => {
+        const v = appState.obsRatings[it.id];
+        if ([`4`, `3`, `2`, `1`].includes(v)) { obsSum += Number(v); obsCount++; }
+      });
+      let parSum = 0, parCount = 0;
+      PAR_DIMENSIONS.forEach(d => {
+        const v = appState.parRatings[d.id];
+        if ([`4`, `3`, `2`, `1`].includes(v)) { parSum += Number(v); parCount++; }
+      });
+      if (obsCount === 0 || parCount === 0) return null;
+
+      const obsAvg = obsSum / obsCount;
+      const parAvg = parSum / parCount;
+
+      const col = obsAvg >= 3.5 ? 2 : obsAvg >= 2.5 ? 1 : 0; // 0=Low, 1=Med, 2=High
+      const row = parAvg >= 3.5 ? 0 : parAvg >= 2.5 ? 1 : 2; // 0=High, 1=Med, 2=Low
+      return { obsAvg, parAvg, cell: NINEBOX_CELLS.find(c => c.row === row && c.col === col) };
+    }
+
+    function updateNineBoxLocator() {
+      document.querySelectorAll(`.box-cell`).forEach(el => el.classList.remove(`is-user-match`));
+      const res = getCurrentAxisLevels();
+      const textEl = document.getElementById(`ninebox-live-text`);
+      if (!res || !res.cell) {
+        if (textEl) textEl.textContent = `أدخل تقديرات في القسم (2) والقسم (3) لتحديد خانة التسكين الاسترشادية للمرحلة الثانية تلقائياً.`;
+        return null;
+      }
+      const el = document.getElementById(`nb-cell-${res.cell.id}`);
+      if (el) el.classList.add(`is-user-match`);
+      if (textEl) {
+        textEl.textContent = `بناءً على متوسط الأداء (${res.obsAvg.toFixed(2)}) ومتوسط الإمكانات (${res.parAvg.toFixed(2)})، تقع المحاكاة في الخانة (${res.cell.id}: ${res.cell.ar}) — مجمّدة أثناء فترة التجربة المظلية.`;
+      }
+      return res.cell.id;
+    }
+
+    function locateUserInNineBox() {
+      const matchedId = updateNineBoxLocator();
+      if (matchedId) {
+        selectNineBox(matchedId);
+      } else {
+        const textEl = document.getElementById(`ninebox-live-text`);
+        if (textEl) textEl.textContent = `يرجى اختيار تقدير واحد على الأقل في استمارة الأداء (القسم 2) واستمارة PAR (القسم 3) أولاً.`;
+      }
+    }
+
+    /* =====================================================================
+       SECTION 5: QA CHECKLIST & BILINGUAL GLOSSARY
+       ===================================================================== */
+    function filterChecklist(phase) {
+      appState.checklistPhase = phase;
+      document.querySelectorAll(`[data-phase]`).forEach(b => {
+        b.setAttribute(`aria-pressed`, b.dataset.phase === phase ? `true` : `false`);
+      });
+      renderChecklist();
+      saveAllState();
+    }
+
+    function toggleChecklistItem(id) {
+      appState.checklist[id] = !appState.checklist[id];
+      renderChecklist();
+      saveAllState();
+    }
+
+    function resetChecklist(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `تأكيد إعادة الضبط؟`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `إعادة ضبط القائمة`;
+      }
+      appState.checklist = {};
+      renderChecklist();
+      saveAllState();
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById(`qa-checklist-container`);
+      if (!container) return;
+
+      const phase = appState.checklistPhase;
+      const role = appState.roleFilter;
+      const q = appState.searchQuery;
+
+      const totalCount = QA_CHECKLIST_ITEMS.length;
+      const checkedCount = QA_CHECKLIST_ITEMS.filter(c => !!appState.checklist[c.id]).length;
+      const badge = document.getElementById(`checklist-progress-badge`);
+      const bar = document.getElementById(`checklist-bar`);
+      if (badge) badge.textContent = `${checkedCount} / ${totalCount} مكتمل`;
+      if (bar) bar.style.width = `${(checkedCount / totalCount) * 100}%`;
+
+      const filtered = QA_CHECKLIST_ITEMS.filter(c => {
+        const mPhase = phase === `all` || c.phase === phase;
+        const mRole = role === `all` || c.role === `all` || c.role === role;
+        const mSearch = !q || `${c.text} ${c.phaseLabel}`.toLowerCase().includes(q);
+        return mPhase && mRole && mSearch;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="callout">لا توجد بنود مراجعة مطابقة للفلتر الحالي.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(c => {
+        const checked = !!appState.checklist[c.id];
+        return `
+          <label class="checklist-item ${checked ? `is-checked` : ``}">
+            <input type="checkbox" ${checked ? `checked` : ``} onchange="toggleChecklistItem('${c.id}')">
+            <div>
+              <span class="stamp-tag">${c.phaseLabel}</span>
+              <span style="margin-inline-start: var(--space-xs);">${c.text}</span>
+            </div>
+          </label>
+        `;
+      }).join(``);
+    }
+
+    function renderGlossary(filterText) {
+      const container = document.getElementById(`glossary-container`);
+      if (!container) return;
+      const q = (filterText || ``).trim().toLowerCase();
+
+      const list = GLOSSARY_TERMS.filter(g => {
+        if (!q) return true;
+        return `${g.en} ${g.ar} ${g.desc}`.toLowerCase().includes(q);
+      });
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="callout">لا توجد مصطلحات مطابقة لعبارة البحث.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(g => `
+        <div class="eq-part">
+          <div style="display:flex; justify-content:space-between; gap: var(--space-xs); flex-wrap:wrap;">
+            <strong>${g.ar}</strong>
+            <span class="stamp-tag is-navy"><bdi dir="ltr">${g.en}</bdi></span>
+          </div>
+          <span style="color: var(--on-surface-variant); font-size: 0.875rem;">${g.desc}</span>
+        </div>
+      `).join(``);
+    }
+
+    function escapeHtml(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
